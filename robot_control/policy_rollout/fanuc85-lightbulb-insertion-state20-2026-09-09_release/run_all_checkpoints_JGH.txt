@@ -1,0 +1,83 @@
+FANUC85 LIGHTBULB CHECKPOINT COMMANDS — JGH BRANCH
+===================================================
+
+IMPORTANT
+---------
+- Stop run-robot-controller.sh before policy deployment.
+- These commands use the clean, tested JGH worktrees created at
+  /home/msc/Desktop/robopolicy_JGH and /home/msc/Desktop/FANUC85_Control_JGH.
+- The policy starts with gripper state 1 (holding) and automatically executes the
+  eighth action dimension as the gripper state.
+
+
+1. ENABLE THE ROBOT ETHERNET PROFILE
+------------------------------------
+
+nmcli connection up "Profile 2"
+
+
+2. CHANGE TO THE TESTED JGH WORKTREE
+-------------------------------------------
+
+cd /home/msc/Desktop/FANUC85_Control_JGH
+
+
+10 HZ — SEED 7
+---------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed7_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed7.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 10 --exec-steps 8 --picture
+
+
+10 HZ — SEED 14
+----------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed14_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed14.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 10 --exec-steps 8 --picture
+
+
+10 HZ — SEED 55
+----------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed55_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed55.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 10 --exec-steps 8 --picture
+
+
+10 HZ — SEED 66
+----------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed66_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_A_10hz_chunk16_state20_lstm_p10k_seed66.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 10 --exec-steps 8 --picture
+
+
+30 HZ — SEED 0
+---------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 30 --exec-steps 8 --picture
+
+
+30 HZ — SEED 21
+----------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed21_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed21.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 30 --exec-steps 8 --picture
+
+
+30 HZ — SEED 42
+----------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 30 --exec-steps 8 --picture
+
+
+30 HZ — SEED 77
+----------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed77_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb-insertion-state20-2026-09-09_release/lightbulb_B_30hz_chunk48_state20_lstm_p10k_seed77.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260908-211205/anchor.json --action-mode absolute --control-hz 30 --exec-steps 8 --picture
+
+
+CONTROLS
+--------
+- Space: start the rollout after returning to anchor.
+- r: stop the rollout and return to anchor.
+- c: close the gripper while the policy is idle.
+- o: open the gripper while the policy is idle.
+- p: stop/save and move to picture anchor.
+- t: label success.
+- f: label failure.
+- d: discard.
+- q or Esc: quit.

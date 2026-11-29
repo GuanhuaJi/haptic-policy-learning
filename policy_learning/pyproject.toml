@@ -1,0 +1,65 @@
+[project]
+name = "robopolicy"
+version = "0.1.0"
+description = "Robot Policy Learning Pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "av>=16.1.0",
+    "h5py>=3.15.1",
+    "numpy>=2.2.6",
+    "opencv-python>=4.11.0.86",
+    "psutil>=7.2.2",
+    "pydantic>=2.12.5",
+    "wandb>=0.24.2",
+]
+
+[project.optional-dependencies]
+core = [
+    # Core model/algorithm code (`flow_models/flow`, `flow_models/models`)
+    "numpy>=1.24",
+    "torch>=2.6",
+    "torchvision>=0.21",
+]
+vision = [
+    # Required for DINOv2 + Theia backbones in `flow_models/models/image_encoder.py`
+    "transformers>=4.56",
+]
+train = [
+    # Toy training scripts in `flow_models/train/test/`
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "tqdm>=4.66",
+]
+robot = [
+    # HDF5 dataset pipeline in `flow_models/train/robot_*.py` + `train_robot_flow.py`
+    "h5py>=3.9",
+    "tqdm>=4.66",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+# IMPORTANT: don't use the PyTorch wheel index for general deps (it doesn't mirror PyPI).
+# Mark it explicit so ONLY packages that opt into it (below) resolve from it.
+explicit = true
+
+[tool.uv.sources]
+# Resolve CUDA-enabled PyTorch wheels from the PyTorch index, while everything else uses PyPI.
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]
+torchaudio = [{ index = "pytorch-cu128" }]
+
+[tool.setuptools]
+# Use a "src layout" so imports always resolve from the installed package.
+package-dir = {"" = "src"}
+packages = { find = { where = ["src"], include = ["policies*"] } }
+

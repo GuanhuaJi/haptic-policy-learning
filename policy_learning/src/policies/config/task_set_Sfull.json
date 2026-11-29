@@ -1,0 +1,22 @@
+{
+  "train": [
+    "put cross into bin",
+    "put cross into mug",
+    "put cube into mug",
+    "put cube into plate",
+    "put cylinder into plate",
+    "put cylinder into mug_no_handle",
+    "put milk into mug_no_handle",
+    "put milk into bin"
+  ],
+  "eval": [
+    "put cross into plate",
+    "put cross into mug_no_handle",
+    "put cube into bin",
+    "put cube into mug_no_handle",
+    "put cylinder into bin",
+    "put cylinder into mug",
+    "put milk into mug",
+    "put milk into plate"
+  ]
+}

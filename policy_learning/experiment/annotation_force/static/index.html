@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Force Phase Annotator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Force Phase Annotator</h1>
+      <p>Left of boundary = <span class="class-zero">0 insertion</span> / At or right of boundary = <span class="class-one">1 rotation</span></p>
+    </div>
+    <div id="saveState" class="save-state">Initializing…</div>
+  </header>
+
+  <nav id="batchTabs" class="batch-tabs" aria-label="batches"></nav>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="filters">
+        <label>Outcome
+          <select id="outcomeFilter">
+            <option value="all">All</option>
+            <option value="success">Success only</option>
+            <option value="fail">Fail only</option>
+          </select>
+        </label>
+        <label>Annotation
+          <select id="annotationFilter">
+            <option value="all">All</option>
+            <option value="unannotated">Unannotated only</option>
+            <option value="annotated">Annotated only</option>
+            <option value="needs-review">Needs review</option>
+            <option value="reviewed">Reviewed</option>
+          </select>
+        </label>
+        <label>Sort order
+          <select id="sortOrder">
+            <option value="episode-asc">Episode ascending</option>
+            <option value="episode-desc">Episode descending</option>
+            <option value="success-first">success → fail</option>
+            <option value="fail-first">fail → success</option>
+            <option value="review-first">Needs review first</option>
+            <option value="confidence-asc">Lowest confidence first</option>
+          </select>
+        </label>
+      </div>
+      <div id="listSummary" class="list-summary"></div>
+      <div id="episodeList" class="episode-list"></div>
+    </aside>
+
+    <section class="workspace">
+      <div id="emptyState" class="empty-state">Select an episode</div>
+      <div id="annotator" hidden>
+        <div class="episode-header">
+          <div>
+            <h2 id="episodeTitle"></h2>
+            <span id="outcomeBadge" class="badge"></span>
+            <span id="annotationBadge" class="badge neutral"></span>
+          </div>
+          <div class="navigation">
+            <button id="prevButton" type="button">← Previous</button>
+            <button id="nextButton" type="button">Next →</button>
+          </div>
+        </div>
+
+        <div class="visual-stack">
+          <div class="legend">
+            <span><i class="line fx"></i> corrected Fx</span>
+            <span><i class="line fy"></i> corrected Fy</span>
+            <span><i class="line fz"></i> corrected Fz</span>
+            <span><i class="line mag"></i> |F|</span>
+          </div>
+          <div class="media-row">
+            <div class="chart-wrap">
+              <canvas id="forceChart" tabindex="0" aria-label="force graph; click to set phase boundary"></canvas>
+              <div id="tooltip" class="tooltip" hidden></div>
+            </div>
+            <div id="videoWrap" class="video-wrap">
+              <video id="episodeVideo" controls muted playsinline preload="metadata"></video>
+              <div id="videoStatus" class="video-status">Preparing video…</div>
+              <button id="useVideoTime" class="use-video-time" type="button">Set boundary to current frame</button>
+              <span class="video-resize-hint">External camera</span>
+            </div>
+          </div>
+        </div>
+        <p class="chart-help">Video playback moves the boundary in real time. Moving the boundary seeks the video frame; use the graph, slider, or ← → keys to fine-tune it.</p>
+
+        <div class="boundary-controls">
+          <label for="splitSlider">Boundary</label>
+          <input id="splitSlider" type="range" min="0" value="0">
+          <input id="splitNumber" type="number" min="0" value="0">
+          <span id="splitDetails"></span>
+        </div>
+        <div class="save-row">
+          <button id="saveButton" class="primary" type="button">Save and Next</button>
+          <span>Model-ready NPZ is generated on save. Shortcuts: <kbd>S</kbd> Save / <kbd>N</kbd> Next / <kbd>P</kbd> Previous</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>External Camera Crop Selector</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --panel:#141b2d; --line:#2a3550; --text:#edf2ff; --muted:#9faccc; --accent:#53d7b5; --warn:#ffcc66; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:24px; background:radial-gradient(circle at top,#182340 0,var(--bg) 48%); color:var(--text); font:15px/1.5 system-ui,sans-serif; }
+    main { max-width:1180px; margin:auto; }
+    h1 { margin:0 0 6px; font-size:28px; }
+    .lead { color:var(--muted); margin:0 0 20px; }
+    .grid { display:grid; grid-template-columns:minmax(640px,1fr) 300px; gap:18px; align-items:start; }
+    .panel { background:color-mix(in srgb,var(--panel) 94%,transparent); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 18px 50px #0005; }
+    .toolbar { display:grid; grid-template-columns:1fr 180px; gap:12px; margin-bottom:12px; }
+    label { display:block; color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+    select,input,button { width:100%; border:1px solid var(--line); border-radius:8px; background:#0d1425; color:var(--text); padding:9px 10px; }
+    input[type=range] { padding:5px 0; }
+    .canvas-wrap { position:relative; width:100%; overflow:hidden; border-radius:10px; background:#05070d; border:1px solid var(--line); }
+    canvas { display:block; width:100%; height:auto; cursor:crosshair; }
+    .coords { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+    .preview { width:256px; height:256px; object-fit:cover; display:block; margin:10px auto; border:1px solid var(--line); border-radius:8px; background:#05070d; }
+    button { cursor:pointer; font-weight:800; background:linear-gradient(135deg,#2aa98c,#157c76); border-color:#52d7b5; }
+    button:disabled { cursor:not-allowed; opacity:.45; }
+    .secondary { background:#172039; border-color:var(--line); margin-top:8px; }
+    .status { min-height:46px; margin-top:12px; padding:10px; border-radius:8px; background:#0d1425; color:var(--muted); white-space:pre-wrap; }
+    .rule { color:var(--warn); font-size:13px; margin-top:10px; }
+    .badge { display:inline-block; padding:3px 8px; border-radius:99px; background:#153b37; color:var(--accent); font-weight:800; }
+    @media (max-width:1000px) { .grid { grid-template-columns:1fr; } .toolbar { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>External Camera Crop Selector</h1>
+  <p class="lead">Choose a representative frame, drag a square ROI around the bolt workspace, inspect the 256×256 preview, then save once.</p>
+  <div class="grid">
+    <section class="panel">
+      <div class="toolbar">
+        <div><label for="episode">Episode</label><select id="episode"></select></div>
+        <div><label for="time">Frame position <span id="timeText"></span></label><input id="time" type="range" min="0" max="1000" value="500"></div>
+      </div>
+      <div class="canvas-wrap"><canvas id="canvas" width="640" height="480"></canvas></div>
+      <p class="rule">The ROI is constrained to a square and must be larger than 224 px. Drag on the image or edit the exact coordinates.</p>
+    </section>
+    <aside class="panel">
+      <span class="badge">Source-space ROI</span>
+      <div class="coords">
+        <div><label for="x">X</label><input id="x" type="number" min="0"></div>
+        <div><label for="y">Y</label><input id="y" type="number" min="0"></div>
+        <div><label for="side">Side</label><input id="side" type="number" min="225"></div>
+      </div>
+      <label>Model input preview</label>
+      <img id="preview" class="preview" alt="Crop preview">
+      <button id="save">Save bbox and start pipeline</button>
+      <button id="reload" class="secondary">Reload current frame</button>
+      <div id="status" class="status">Loading episodes…</div>
+    </aside>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+const image = new Image();
+let episodes = [], bbox = null, dragging = false, start = null, locked = false;
+
+function fraction() { return Number($('time').value) / 1000; }
+function episode() { return episodes[Number($('episode').value || 0)]; }
+function frameUrl() { return `/api/frame?episode=${$('episode').value}&fraction=${fraction()}&v=${Date.now()}`; }
+function draw() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (image.complete && image.naturalWidth) ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  if (bbox) {
+    ctx.fillStyle='rgba(83,215,181,.12)'; ctx.fillRect(bbox.x,bbox.y,bbox.side,bbox.side);
+    ctx.strokeStyle='#53d7b5'; ctx.lineWidth=4; ctx.strokeRect(bbox.x,bbox.y,bbox.side,bbox.side);
+    ctx.fillStyle='#07120fdd'; ctx.fillRect(bbox.x,bbox.y,150,28);
+    ctx.fillStyle='#baffef'; ctx.font='bold 15px system-ui'; ctx.fillText(`${bbox.x},${bbox.y} · ${bbox.side}px`,bbox.x+8,bbox.y+19);
+  }
+}
+function syncInputs() { if (!bbox) return; $('x').value=bbox.x; $('y').value=bbox.y; $('side').value=bbox.side; }
+function clampBox(x,y,side) {
+  const ep=episode(); side=Math.max(1,Math.min(Math.round(side),ep.width,ep.height));
+  x=Math.max(0,Math.min(Math.round(x),ep.width-side)); y=Math.max(0,Math.min(Math.round(y),ep.height-side));
+  return {x,y,side};
+}
+function pointer(event) { const r=canvas.getBoundingClientRect(); return {x:(event.clientX-r.left)*canvas.width/r.width,y:(event.clientY-r.top)*canvas.height/r.height}; }
+canvas.addEventListener('pointerdown',e=>{ if(locked)return; dragging=true; start=pointer(e); canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove',e=>{ if(!dragging)return; const p=pointer(e), side=Math.max(Math.abs(p.x-start.x),Math.abs(p.y-start.y)); bbox=clampBox(Math.min(start.x,p.x),Math.min(start.y,p.y),side); syncInputs(); draw(); updatePreview(); });
+canvas.addEventListener('pointerup',e=>{ dragging=false; updatePreview(); });
+
+function updateFromInputs() { bbox=clampBox(Number($('x').value),Number($('y').value),Number($('side').value)); syncInputs(); draw(); updatePreview(); }
+['x','y','side'].forEach(id=>$(id).addEventListener('change',updateFromInputs));
+function updatePreview() {
+  if(!bbox || bbox.side<=224) { $('preview').removeAttribute('src'); return; }
+  $('preview').src=`/api/preview?episode=${$('episode').value}&fraction=${fraction()}&x=${bbox.x}&y=${bbox.y}&width=${bbox.side}&height=${bbox.side}&v=${Date.now()}`;
+}
+function loadFrame() {
+  const ep=episode(); if(!ep)return; canvas.width=ep.width; canvas.height=ep.height;
+  $('timeText').textContent=`${(fraction()*ep.duration).toFixed(1)}s`;
+  image.onload=()=>{draw(); updatePreview();}; image.src=frameUrl();
+}
+$('episode').addEventListener('change',loadFrame); $('time').addEventListener('input',loadFrame); $('reload').onclick=loadFrame;
+
+$('save').onclick=async()=>{
+  if(!bbox || bbox.side<=224) { $('status').textContent='Draw a square ROI with side ≥ 225 px.'; return; }
+  $('save').disabled=true; $('status').textContent='Saving selection…';
+  const response=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({episode_id:Number($('episode').value),fraction:fraction(),x:bbox.x,y:bbox.y,width:bbox.side,height:bbox.side})});
+  const result=await response.json();
+  if(!response.ok){ $('status').textContent=`Error: ${result.error}`; $('save').disabled=false; return; }
+  locked=true; $('status').textContent=`Saved: (${bbox.x}, ${bbox.y}, ${bbox.side}, ${bbox.side})\nDataset rebuild and GPU 2/3 training will start automatically.`;
+};
+
+async function init(){
+  episodes=await (await fetch('/api/episodes')).json();
+  $('episode').innerHTML=episodes.map(ep=>`<option value="${ep.id}">${ep.label}</option>`).join('');
+  const state=await (await fetch('/api/selection')).json(); locked=state.locked;
+  if(state.selection){ const b=state.selection.crop_xywh; bbox={x:b[0],y:b[1],side:b[2]}; syncInputs(); }
+  if(!bbox){ bbox={x:160,y:160,side:320}; syncInputs(); }
+  $('save').disabled=locked;
+  $('status').textContent=locked?'Selection locked; pipeline is running.':(state.selection?'Existing unscheduled selection loaded. Adjust and save if needed.':'Drag the bbox, preview it, then save.');
+  loadFrame();
+}
+init().catch(error=>$('status').textContent=`Error: ${error}`);
+</script>
+</body>
+</html>

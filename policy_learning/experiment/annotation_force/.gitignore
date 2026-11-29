@@ -1,0 +1,4 @@
+.video_cache/
+annotations/
+model_data/
+__pycache__/

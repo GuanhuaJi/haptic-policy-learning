@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "seed": 0,
+  "feature": {
+    "features": [
+      {
+        "key": "actions",
+        "shape": [
+          7
+        ],
+        "source_type": "hdf5",
+        "paths": [
+          "actions"
+        ],
+        "camera_names": [],
+        "history": 0,
+        "future": 15
+      },
+      {
+        "key": "state",
+        "shape": [
+          9
+        ],
+        "source_type": "hdf5",
+        "paths": [
+          "obs/robot0_eef_pos",
+          "obs/robot0_eef_quat",
+          "obs/robot0_gripper_qpos"
+        ],
+        "camera_names": [],
+        "history": 0,
+        "future": 0
+      },
+      {
+        "key": "images",
+        "shape": [
+          3,
+          256,
+          256
+        ],
+        "source_type": "video",
+        "paths": [],
+        "camera_names": [
+          "external",
+          "wrist"
+        ],
+        "history": 0,
+        "future": 0
+      }
+    ]
+  },
+  "dataset": {
+    "data_dir": "/home/msc/Desktop/robopolicy/data/fanuc_haptic_20260601_160130_60eps_delta_dist005",
+    "cameras": [
+      "external",
+      "wrist"
+    ],
+    "split": {
+      "val_fraction": 0.0,
+      "split_seed": 0
+    },
+    "task_filter": {
+      "include_task_slugs": [
+        "fanuc_haptic_20260601_160130_60eps_delta_dist005"
+      ],
+      "exclude_task_slugs": []
+    },
+    "sampling": {
+      "k_passes": 1,
+      "active_window_shards": 1,
+      "locality_block_size": 32,
+      "predecode_next_block": true,
+      "frame_cache_max_entries": 2048,
+      "profile_timing": false,
+      "profile_every_samples": 500,
+      "log_stall_ms": 200.0
+    },
+    "loader": {
+      "batch_size": 16,
+      "num_workers": 2,
+      "prefetch_factor": 2
+    }
+  },
+  "processor": {
+    "normalization_type": "minmax",
+    "normalize_actions": true,
+    "normalize_states": true,
+    "add_task_indices": true,
+    "obj_to_idx": {
+      "fanuc": 0
+    },
+    "container_to_idx": {
+      "haptic": 0
+    }
+  },
+  "model": {
+    "vision_model_size": "small",
+    "raw_image_size": 256,
+    "crop": false,
+    "crop_size": 256,
+    "crop_is_random": false,
+    "freeze_vision_backbone": true,
+    "pooled_dim": 64,
+    "fusion_num_layers": 4,
+    "fusion_num_heads": 8,
+    "fusion_ff_dim": 256,
+    "fusion_dropout": 0.1,
+    "fusion_mask_type": "none",
+    "camera_feature_combine": "concat",
+    "num_query_tokens": 2,
+    "down_dims": [
+      128,
+      256,
+      512
+    ]
+  },
+  "algo": {
+    "path_type": "linear",
+    "scheduler_type": "uniform",
+    "solver_type": "euler",
+    "num_inference_steps": 10,
+    "guidance_scale": 1.0,
+    "velocity_clamp": null,
+    "sigma_min": 0.0001,
+    "sigma_schedule": "constant",
+    "ot_reg": 0.05,
+    "time_eps": 0.0,
+    "t_max": 0.999
+  },
+  "train": {
+    "device": "cuda:0",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "amp": true,
+    "grad_clip_norm": 1.0,
+    "num_steps": 10000,
+    "num_data_warmup": 10,
+    "log_every": 100,
+    "eval_every": 500,
+    "eval_num_batches": 5,
+    "eval_best_of_k": 1,
+    "save_every": 1000,
+    "lr_schedule": {
+      "type": "cosine",
+      "warmup_steps": 500,
+      "min_lr_ratio": 0.0001
+    }
+  },
+  "logging": {
+    "out_dir": "runs/fanuc_haptic_20260601_160130_60eps_delta_dist005",
+    "wandb": {
+      "enabled": false,
+      "project": "robot_flow_training",
+      "run_name": "fanuc_haptic_20260601_160130_60eps_delta_dist005"
+    }
+  }
+}

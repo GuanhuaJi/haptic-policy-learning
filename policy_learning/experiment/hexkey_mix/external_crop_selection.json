@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "camera": "external",
+  "crop_xywh": [
+    263,
+    220,
+    260,
+    260
+  ],
+  "source_frame_size": [
+    640,
+    480
+  ],
+  "output_image_size": 256,
+  "dino_input_size": 224,
+  "reference": {
+    "task": "SingleTurn",
+    "episode": "episode_000001",
+    "frame_index": 0,
+    "fraction": 0.0
+  },
+  "saved_at_utc": "2026-08-07T18:35:56.782525+00:00"
+}

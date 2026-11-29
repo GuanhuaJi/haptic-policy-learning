@@ -1,0 +1,115 @@
+{
+  "repo": "YixiaoWang7/robopolicy",
+  "branch": "JGH",
+  "data_release_tag": "fanuc85-lampshade-training-data-20261102-20261106",
+  "model_release_tag": "fanuc85-lampshade-haptic-force-window-20261106-12runs",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps": 100000,
+  "sources": {
+    "haptic": {
+      "batch": "batch_20261106-153546",
+      "archive_sha256": "89957ee92291042665734c6d40269759023893cfbafc95ce29982366f279eb24",
+      "source_release": "https://github.com/Jaackwaang/fanuc85-datasets/releases/tag/dataset-20261106-153546",
+      "success": 50,
+      "discarded": 2,
+      "incomplete": 0,
+      "expected_samples": 5107
+    },
+    "nonhaptic": {
+      "batch": "batch_20261102-152529",
+      "archive_sha256": "61668ace96d5d0cc25c0045aba820cc158fff6d6fe892b75e9cfe067b0b7701c",
+      "source_release": "https://github.com/RyogaYuzawa/FANUC85_Control/releases/tag/dataset-20261102-152529",
+      "success": 50,
+      "discarded": 21,
+      "incomplete": 9,
+      "expected_samples": 5108
+    }
+  },
+  "groups": [
+    {
+      "id": "haptic_fw64_nostate_delta",
+      "source": "haptic",
+      "force_window": 64,
+      "use_state": false,
+      "action_mode": "delta",
+      "data_dir": "datasets/fanuc85_batch_20261106-153546_50success_10hz_fw64_delta_causal",
+      "task_slug": "fanuc85_batch_20261106_50success_10hz_causal",
+      "expected_train_episodes": 44,
+      "expected_val_episodes": 6,
+      "val_demo_keys": [
+        "demo_000009",
+        "demo_000015",
+        "demo_000019",
+        "demo_000036",
+        "demo_000044",
+        "demo_000046"
+      ]
+    },
+    {
+      "id": "haptic_fw256_nostate_delta",
+      "source": "haptic",
+      "force_window": 256,
+      "use_state": false,
+      "action_mode": "delta",
+      "data_dir": "datasets/fanuc85_batch_20261106-153546_50success_10hz_fw256_delta_causal",
+      "task_slug": "fanuc85_batch_20261106_50success_10hz_causal",
+      "expected_train_episodes": 44,
+      "expected_val_episodes": 6,
+      "val_demo_keys": [
+        "demo_000009",
+        "demo_000015",
+        "demo_000019",
+        "demo_000036",
+        "demo_000044",
+        "demo_000046"
+      ]
+    },
+    {
+      "id": "haptic_fw64_state_absolute",
+      "source": "haptic",
+      "force_window": 64,
+      "use_state": true,
+      "action_mode": "absolute",
+      "data_dir": "datasets/fanuc85_batch_20261106-153546_50success_10hz_fw64_absolute_causal",
+      "task_slug": "fanuc85_batch_20261106_50success_10hz_causal",
+      "expected_train_episodes": 44,
+      "expected_val_episodes": 6,
+      "val_demo_keys": [
+        "demo_000009",
+        "demo_000015",
+        "demo_000019",
+        "demo_000036",
+        "demo_000044",
+        "demo_000046"
+      ]
+    },
+    {
+      "id": "nonhaptic_fw256_nostate_delta",
+      "source": "nonhaptic",
+      "force_window": 256,
+      "use_state": false,
+      "action_mode": "delta",
+      "data_dir": "datasets/fanuc85_batch_20261102-152529_50success_10hz_fw256_delta_causal",
+      "task_slug": "fanuc85_batch_20261102_50success_10hz_fw64_delta_causal",
+      "expected_train_episodes": 45,
+      "expected_val_episodes": 5,
+      "val_demo_keys": [
+        "demo_000003",
+        "demo_000016",
+        "demo_000037",
+        "demo_000038",
+        "demo_000047"
+      ]
+    }
+  ],
+  "converter": {
+    "source": "RyogaYuzawa/FANUC85_Control",
+    "commit": "8abaecfedc341046e708607b4234f628092ac731",
+    "path": "processing/convert_fanuc_batch_to_robopolicy.py",
+    "sha256": "b7c0d479d6aeebb8c786bab563d4e3da4d9b7aea5fc2117822bd725c69deb638"
+  }
+}

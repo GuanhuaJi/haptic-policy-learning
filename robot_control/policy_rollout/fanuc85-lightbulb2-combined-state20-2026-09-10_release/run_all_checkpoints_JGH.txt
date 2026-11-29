@@ -1,0 +1,123 @@
+FANUC85 LIGHTBULB2 / COMBINED CHECKPOINT COMMANDS — JGH
+=========================================================
+
+All commands use:
+  FANUC client: /home/msc/Desktop/FANUC85_Control
+  RoboPolicy:   /home/msc/Desktop/robopolicy_JGH
+  Anchor:       /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json
+
+Do not run run-robot-controller.sh or run-camera-recorder-server.sh at the
+same time. run-policy-client.sh owns the robot connection and both cameras.
+
+First:
+
+cd /home/msc/Desktop/FANUC85_Control
+
+
+COMBINED 100 — 10 HZ — SEED 0
+--------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_A_10hz_chunk16_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_A_10hz_chunk16_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+COMBINED 100 — 10 HZ — SEED 42
+---------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_A_10hz_chunk16_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_A_10hz_chunk16_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+COMBINED 100 — 30 HZ — SEED 0
+--------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_B_30hz_chunk48_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_B_30hz_chunk48_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+COMBINED 100 — 30 HZ — SEED 42
+---------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_B_30hz_chunk48_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_combined100_B_30hz_chunk48_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+NEW 50 — 10 HZ — SEED 0
+--------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_A_10hz_chunk16_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_A_10hz_chunk16_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+NEW 50 — 10 HZ — SEED 42
+---------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_A_10hz_chunk16_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_A_10hz_chunk16_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+NEW 50 — 30 HZ — SEED 0
+--------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_B_30hz_chunk48_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_B_30hz_chunk48_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+NEW 50 — 30 HZ — SEED 42
+---------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_B_30hz_chunk48_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb2_new50_B_30hz_chunk48_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+LIGHTBULB3 COMBINED 98 — 10 HZ — SEED 0
+-----------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_A_10hz_chunk16_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_A_10hz_chunk16_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+LIGHTBULB3 COMBINED 98 — 10 HZ — SEED 42
+------------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_A_10hz_chunk16_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_A_10hz_chunk16_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+LIGHTBULB3 COMBINED 98 — 30 HZ — SEED 0
+-----------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_B_30hz_chunk48_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_B_30hz_chunk48_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+LIGHTBULB3 COMBINED 98 — 30 HZ — SEED 42
+------------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_B_30hz_chunk48_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_combined98_B_30hz_chunk48_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+LIGHTBULB3 NEW 48 — 10 HZ — SEED 0
+------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_A_10hz_chunk16_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_A_10hz_chunk16_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+LIGHTBULB3 NEW 48 — 10 HZ — SEED 42
+-------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_A_10hz_chunk16_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_A_10hz_chunk16_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 10 --exec-steps 16 --picture
+
+
+LIGHTBULB3 NEW 48 — 30 HZ — SEED 0
+------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_B_30hz_chunk48_state20_lstm_p10k_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_B_30hz_chunk48_state20_lstm_p10k_seed0.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+LIGHTBULB3 NEW 48 — 30 HZ — SEED 42
+-------------------------------------
+
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_B_30hz_chunk48_state20_lstm_p10k_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-lightbulb2-combined-state20-2026-09-10_release/lightbulb3_new48_B_30hz_chunk48_state20_lstm_p10k_seed42.json ROBO_ROOT=/home/msc/Desktop/robopolicy_JGH ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20260909-175349/anchor.json --action-mode absolute --control-hz 30 --exec-steps 48 --picture
+
+
+CONTROLS
+--------
+
+Space: start rollout after returning to anchor
+r: stop rollout and return to anchor
+c: close gripper while idle
+o: open gripper while idle
+t: label success
+f: label failure
+d: discard
+q or Esc: quit

@@ -1,0 +1,1 @@
+fanuc_haptic_random_20eps_video_nearest_stride1

@@ -1,0 +1,395 @@
+{
+  "repo": "YixiaoWang7/robopolicy",
+  "branch": "JGH",
+  "data_release_tag": "fanuc85-lamp-four-conditions-data-20261110",
+  "model_release_tag": "fanuc85-lamp-four-conditions-state20-fw64-6seeds-20261110",
+  "run_root": "runs/lamp_four_conditions_state20_fw64_6seeds",
+  "steps": 100000,
+  "gpus_required": 4,
+  "all_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "priority_rule": "Strict group-completion barriers in listed order; up to four independent one-GPU seeds within a group.",
+  "new_model_count": 15,
+  "final_model_count": 24,
+  "final_asset_count": 48,
+  "converter": {
+    "path": "tools/lampshade_force_window_training/convert_fanuc_batch_to_robopolicy.py",
+    "sha256": "b7c0d479d6aeebb8c786bab563d4e3da4d9b7aea5fc2117822bd725c69deb638",
+    "upstream_repo": "RyogaYuzawa/FANUC85_Control",
+    "upstream_commit": "8abaecfedc341046e708607b4234f628092ac731"
+  },
+  "groups": [
+    {
+      "id": "haptic_without_shade",
+      "priority": 1,
+      "haptic": true,
+      "with_lampshade": false,
+      "batch": "batch_20261110-162507",
+      "archive_sha256": "657daef5a69725b351cccb70fb8019822530fa3862b688f7b52fbe688e79179a",
+      "success": 50,
+      "fail": 0,
+      "incomplete": 7,
+      "expected_samples": 5366,
+      "data_dir": "datasets/lamp_four_conditions_state20_fw64/haptic_without_shade",
+      "task_slug": "fanuc85_batch_20261110_50success_10hz_causal",
+      "train_episodes": 43,
+      "val_episodes": 7,
+      "val_demo_keys": [
+        "demo_000002",
+        "demo_000014",
+        "demo_000018",
+        "demo_000021",
+        "demo_000035",
+        "demo_000038",
+        "demo_000039"
+      ],
+      "val_episode_ids": [
+        "episode_000003",
+        "episode_000017",
+        "episode_000021",
+        "episode_000024",
+        "episode_000040",
+        "episode_000043",
+        "episode_000044"
+      ],
+      "new_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "existing_seeds": [],
+      "source_release_url": "https://github.com/Jaackwaang/fanuc85-datasets/releases/tag/dataset-20261110-162507",
+      "task": "haptic lampshade-removed demonstration"
+    },
+    {
+      "id": "nonhaptic_without_shade",
+      "priority": 2,
+      "haptic": false,
+      "with_lampshade": false,
+      "batch": "batch_20261109-151755",
+      "archive_sha256": "d3ff5c1c82933b09a529ec3c73d76a1f41cdf990261c270617585805f71801ba",
+      "success": 50,
+      "fail": 1,
+      "incomplete": 2,
+      "expected_samples": 5116,
+      "data_dir": "datasets/lamp_four_conditions_state20_fw64/nonhaptic_without_shade",
+      "task_slug": "fanuc85_batch_20261109_50success_10hz_causal",
+      "train_episodes": 44,
+      "val_episodes": 6,
+      "val_demo_keys": [
+        "demo_000008",
+        "demo_000009",
+        "demo_000012",
+        "demo_000035",
+        "demo_000044",
+        "demo_000049"
+      ],
+      "val_episode_ids": [
+        "episode_000010",
+        "episode_000011",
+        "episode_000014",
+        "episode_000038",
+        "episode_000048",
+        "episode_000053"
+      ],
+      "new_seeds": [
+        3,
+        4,
+        5
+      ],
+      "existing_seeds": [
+        0,
+        1,
+        2
+      ],
+      "source_release_url": "https://github.com/Jaackwaang/fanuc85-datasets/releases/tag/dataset-20261109-151755",
+      "task": "nonhaptic lampshade-removed demonstration"
+    },
+    {
+      "id": "haptic_with_shade",
+      "priority": 3,
+      "haptic": true,
+      "with_lampshade": true,
+      "batch": "batch_20261106-153546",
+      "archive_sha256": "89957ee92291042665734c6d40269759023893cfbafc95ce29982366f279eb24",
+      "success": 50,
+      "fail": 2,
+      "incomplete": 0,
+      "expected_samples": 5107,
+      "data_dir": "datasets/lamp_four_conditions_state20_fw64/haptic_with_shade",
+      "task_slug": "fanuc85_batch_20261106_50success_10hz_causal",
+      "train_episodes": 44,
+      "val_episodes": 6,
+      "val_demo_keys": [
+        "demo_000009",
+        "demo_000015",
+        "demo_000019",
+        "demo_000036",
+        "demo_000044",
+        "demo_000046"
+      ],
+      "val_episode_ids": [
+        "episode_000010",
+        "episode_000016",
+        "episode_000020",
+        "episode_000039",
+        "episode_000047",
+        "episode_000049"
+      ],
+      "new_seeds": [
+        3,
+        4,
+        5
+      ],
+      "existing_seeds": [
+        0,
+        1,
+        2
+      ],
+      "source_release_url": "https://github.com/Jaackwaang/fanuc85-datasets/releases/tag/dataset-20261106-153546",
+      "task": "haptic lampshade demonstration"
+    },
+    {
+      "id": "nonhaptic_with_shade",
+      "priority": 4,
+      "haptic": false,
+      "with_lampshade": true,
+      "batch": "batch_20261102-152529",
+      "archive_sha256": "61668ace96d5d0cc25c0045aba820cc158fff6d6fe892b75e9cfe067b0b7701c",
+      "success": 50,
+      "fail": 21,
+      "incomplete": 9,
+      "expected_samples": 5108,
+      "data_dir": "datasets/lamp_four_conditions_state20_fw64/nonhaptic_with_shade",
+      "task_slug": "fanuc85_batch_20261102_50success_10hz_fw64_causal",
+      "train_episodes": 45,
+      "val_episodes": 5,
+      "val_demo_keys": [
+        "demo_000010",
+        "demo_000012",
+        "demo_000020",
+        "demo_000024",
+        "demo_000042"
+      ],
+      "val_episode_ids": [
+        "episode_000019",
+        "episode_000025",
+        "episode_000040",
+        "episode_000045",
+        "episode_000068"
+      ],
+      "new_seeds": [
+        3,
+        4,
+        5
+      ],
+      "existing_seeds": [
+        0,
+        1,
+        2
+      ],
+      "source_release_url": "https://github.com/RyogaYuzawa/FANUC85_Control/releases/tag/dataset-20261102-152529",
+      "task": "nonhaptic lampshade demonstration"
+    }
+  ],
+  "existing_models": [
+    {
+      "group": "haptic_with_shade",
+      "seed": 0,
+      "source_release_tag": "fanuc85-lampshade-haptic-force-window-20261106-12runs",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lampshade-haptic-force-window-20261106-12runs",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_haptic_with_shade_state20_fw64_seed0_ckpt_final.pt",
+        "source_name": "lampshade_haptic_fw64_state_absolute_seed0_ckpt_final.pt",
+        "size": 671577913,
+        "digest": "sha256:4af4afac88326aac245c545280b8293079962fadbf65869774c99abe328dddb5"
+      },
+      "config": {
+        "name": "lamp_haptic_with_shade_state20_fw64_seed0.json",
+        "source_name": "lampshade_haptic_fw64_state_absolute_seed0.json",
+        "size": 5480,
+        "digest": "sha256:771012eb99ca206e17ef8c2d06338ad9cc086c8f98c31f66421a63c0ffd63bf8"
+      }
+    },
+    {
+      "group": "haptic_with_shade",
+      "seed": 1,
+      "source_release_tag": "fanuc85-lampshade-haptic-force-window-20261106-12runs",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lampshade-haptic-force-window-20261106-12runs",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_haptic_with_shade_state20_fw64_seed1_ckpt_final.pt",
+        "source_name": "lampshade_haptic_fw64_state_absolute_seed1_ckpt_final.pt",
+        "size": 671577913,
+        "digest": "sha256:f8dccd0b0ea9710affe84ed734fc88a912151cf75ea3faa4420b77cd8754ed47"
+      },
+      "config": {
+        "name": "lamp_haptic_with_shade_state20_fw64_seed1.json",
+        "source_name": "lampshade_haptic_fw64_state_absolute_seed1.json",
+        "size": 5480,
+        "digest": "sha256:bcff18fa016a9ea20d8b5f5ed68a6d7d53aac3a67e33d4c55bfbef4dae2fef21"
+      }
+    },
+    {
+      "group": "haptic_with_shade",
+      "seed": 2,
+      "source_release_tag": "fanuc85-lampshade-haptic-force-window-20261106-12runs",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lampshade-haptic-force-window-20261106-12runs",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_haptic_with_shade_state20_fw64_seed2_ckpt_final.pt",
+        "source_name": "lampshade_haptic_fw64_state_absolute_seed2_ckpt_final.pt",
+        "size": 671577913,
+        "digest": "sha256:4e0b5fe2486cd54ea3890f7eef9c54aa6ea0ab476c7497a1b499f0629bb69998"
+      },
+      "config": {
+        "name": "lamp_haptic_with_shade_state20_fw64_seed2.json",
+        "source_name": "lampshade_haptic_fw64_state_absolute_seed2.json",
+        "size": 5480,
+        "digest": "sha256:a8e30749f0804ecfdfa120bb635b8c4f6bdc04be37fd2373df1f8a9cdcb8bb81"
+      }
+    },
+    {
+      "group": "nonhaptic_with_shade",
+      "seed": 0,
+      "source_release_tag": "fanuc85-lampshade-nonhaptic-20261102-state20-3seeds",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lampshade-nonhaptic-20261102-state20-3seeds",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_nonhaptic_with_shade_state20_fw64_seed0_ckpt_final.pt",
+        "source_name": "batch_20261102_50success_10hz_chunk16_state20_lstm_seed0_causal_ckpt_final.pt",
+        "size": 671578105,
+        "digest": "sha256:2115095163c5e98efba189bef5bbb863ecca73680bcb8deb37952daab834ba34"
+      },
+      "config": {
+        "name": "lamp_nonhaptic_with_shade_state20_fw64_seed0.json",
+        "source_name": "batch_20261102_50success_10hz_chunk16_state20_lstm_seed0_causal.json",
+        "size": 5637,
+        "digest": "sha256:c0113b1fdae1ee1157540dbacc117284889dceef9158f57b5f4b917938d60adc"
+      }
+    },
+    {
+      "group": "nonhaptic_with_shade",
+      "seed": 1,
+      "source_release_tag": "fanuc85-lampshade-nonhaptic-20261102-state20-3seeds",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lampshade-nonhaptic-20261102-state20-3seeds",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_nonhaptic_with_shade_state20_fw64_seed1_ckpt_final.pt",
+        "source_name": "batch_20261102_50success_10hz_chunk16_state20_lstm_seed1_causal_ckpt_final.pt",
+        "size": 671578105,
+        "digest": "sha256:b3775aa11aab497168e2a272cd57f09e32f8e66e620fcd61c7566ebf3903d7a5"
+      },
+      "config": {
+        "name": "lamp_nonhaptic_with_shade_state20_fw64_seed1.json",
+        "source_name": "batch_20261102_50success_10hz_chunk16_state20_lstm_seed1_causal.json",
+        "size": 5637,
+        "digest": "sha256:fb33488a986aa4a66b3b751494b1f84c58bb5c4dd54476b2db8b9250cdbd049d"
+      }
+    },
+    {
+      "group": "nonhaptic_with_shade",
+      "seed": 2,
+      "source_release_tag": "fanuc85-lampshade-nonhaptic-20261102-state20-3seeds",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lampshade-nonhaptic-20261102-state20-3seeds",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_nonhaptic_with_shade_state20_fw64_seed2_ckpt_final.pt",
+        "source_name": "batch_20261102_50success_10hz_chunk16_state20_lstm_seed2_causal_ckpt_final.pt",
+        "size": 671578105,
+        "digest": "sha256:49a1c7fe289c7dce808df726d75f96d47e5a05b062c68ec0cba74d47f2861614"
+      },
+      "config": {
+        "name": "lamp_nonhaptic_with_shade_state20_fw64_seed2.json",
+        "source_name": "batch_20261102_50success_10hz_chunk16_state20_lstm_seed2_causal.json",
+        "size": 5637,
+        "digest": "sha256:0ba7a43f62b7c26f861d904077998b0e34d2b7da9394a899949e6ef52ee973f4"
+      }
+    },
+    {
+      "group": "nonhaptic_without_shade",
+      "seed": 0,
+      "source_release_tag": "fanuc85-no-lampshade-nonhaptic-state20-20261109-3seeds",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-no-lampshade-nonhaptic-state20-20261109-3seeds",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_nonhaptic_without_shade_state20_fw64_seed0_ckpt_final.pt",
+        "source_name": "no_lampshade_nonhaptic_state20_seed0_ckpt_final.pt",
+        "size": 671577913,
+        "digest": "sha256:d78625e50adfa674cfa46f43d548a7310998fa2f976cd43de30f0884237a21f1"
+      },
+      "config": {
+        "name": "lamp_nonhaptic_without_shade_state20_fw64_seed0.json",
+        "source_name": "no_lampshade_nonhaptic_state20_seed0.json",
+        "size": 5448,
+        "digest": "sha256:7ecc872ef28736acc42297d8eb781e2addf0e50db2cc23c6fc6a2594b223b38b"
+      }
+    },
+    {
+      "group": "nonhaptic_without_shade",
+      "seed": 1,
+      "source_release_tag": "fanuc85-no-lampshade-nonhaptic-state20-20261109-3seeds",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-no-lampshade-nonhaptic-state20-20261109-3seeds",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_nonhaptic_without_shade_state20_fw64_seed1_ckpt_final.pt",
+        "source_name": "no_lampshade_nonhaptic_state20_seed1_ckpt_final.pt",
+        "size": 671577913,
+        "digest": "sha256:cb5a1daa35edf3e15b2251e6ddb0d997ca1fe5a8715f6f444909059c164c4054"
+      },
+      "config": {
+        "name": "lamp_nonhaptic_without_shade_state20_fw64_seed1.json",
+        "source_name": "no_lampshade_nonhaptic_state20_seed1.json",
+        "size": 5448,
+        "digest": "sha256:72c4ce78b1a741704be0801835fb971d53a48076082627ce6963f168e838834d"
+      }
+    },
+    {
+      "group": "nonhaptic_without_shade",
+      "seed": 2,
+      "source_release_tag": "fanuc85-no-lampshade-nonhaptic-state20-20261109-3seeds",
+      "source_release_url": "https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-no-lampshade-nonhaptic-state20-20261109-3seeds",
+      "verified_step": 100000,
+      "config_matches_checkpoint": true,
+      "finite_weights": true,
+      "checkpoint": {
+        "name": "lamp_nonhaptic_without_shade_state20_fw64_seed2_ckpt_final.pt",
+        "source_name": "no_lampshade_nonhaptic_state20_seed2_ckpt_final.pt",
+        "size": 671577913,
+        "digest": "sha256:e3f5e1f73c96ee8153d9e4b5b961ca8358eed871b1be256dd556ccc0268aa6b9"
+      },
+      "config": {
+        "name": "lamp_nonhaptic_without_shade_state20_fw64_seed2.json",
+        "source_name": "no_lampshade_nonhaptic_state20_seed2.json",
+        "size": 5448,
+        "digest": "sha256:670d32e723cb73932100dd96fb4b3301aabed254fb43af964c60d87f768dd937"
+      }
+    }
+  ]
+}

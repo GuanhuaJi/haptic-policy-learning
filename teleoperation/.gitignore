@@ -1,0 +1,45 @@
+# Build artifacts
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.dll
+build/
+
+# Editor / IDE
+.vs/
+.vscode/
+*.suo
+*.user
+*.swp
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Claude local overrides (project-shared settings.json IS committed)
+.claude/settings.local.json
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Per-run debug logs from gui-app (CSV with position + force traces)
+1-sender-app-haptic-dev/gui-app/logs/
+
+# UDP receiver logs (one .jsonl per run, 24-value packets)
+2-data-receiver-from-ubuntu/log/
+2-data-receiver-from-ubuntu/test/log/
+
+# Dataset recorder outputs (videos + per-frame timestamps)
+3-dataset-recorder/dataset/
+
+# ImGui per-user window layout state, written by the receiver at runtime
+2-data-receiver-from-ubuntu/imgui.ini
+
+# Extracted convenience copies of docs (the originals .pdf / .docx / .zip are committed)
+docs/UsefulLinks_extracted/

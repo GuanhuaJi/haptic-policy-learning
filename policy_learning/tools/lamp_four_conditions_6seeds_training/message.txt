@@ -1,0 +1,21 @@
+Could you pull the latest code from "https://github.com/YixiaoWang7/robopolicy" and switch to the JGH branch? Please allocate four GPUs and give your agent this README:
+
+"https://github.com/YixiaoWang7/robopolicy/blob/JGH/tools/lamp_four_conditions_6seeds_training/README.md"
+
+Please train 15 additional models, completing each group in this priority order:
+1. Haptic without lampshade: six models, seeds 0–5.
+2. Non-haptic without lampshade: three additional models, seeds 3–5.
+3. Haptic with lampshade: three additional models, seeds 3–5.
+4. Non-haptic with lampshade: three additional models, seeds 3–5.
+
+All use state input, force window 64, absolute actions, and 100K steps. Run up to four seeds in parallel, one per GPU, and finish each group before starting the next. The other three groups' existing seeds 0–2 have already been verified and copied into the consolidated result Release, giving six models per condition after these jobs finish.
+
+Please have your agent automatically upload each completed group's final checkpoints and matching configs to this existing Release:
+
+"https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lamp-four-conditions-state20-fw64-6seeds-20261110"
+
+All four datasets are available together at:
+
+"https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-lamp-four-conditions-data-20261110"
+
+No access to the original private dataset repos is needed. Data download, conversion, configs, four-GPU scheduling, resume, and automatic uploads are all covered in the README. Keep the same result Release URL; there is no need to create another one or send me a new link.

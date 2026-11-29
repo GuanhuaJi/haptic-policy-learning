@@ -1,0 +1,9 @@
+Could you pull the latest code from "https://github.com/YixiaoWang7/robopolicy" and switch to the JGH branch? Please allocate three GPUs (one model per GPU), give your agent this README, and have it follow the instructions to train three new models from scratch with random seeds 0, 1 and 2, using the selected 40 successful non-haptic/no-lampshade demonstrations (state20, force window 64, absolute actions):
+
+"https://github.com/YixiaoWang7/robopolicy/blob/JGH/tools/no_lampshade_nonhaptic_sd5_40_training/README.md"
+
+Once training finishes, please have your agent automatically upload the three final checkpoints and matching configs to:
+
+"https://github.com/YixiaoWang7/robopolicy/releases/tag/fanuc85-no-lampshade-nonhaptic-sd5-40-state20-fw64-20261112-3seeds"
+
+The Release is already created, so there is no need to create another one or send me a new link. Everything—including where to download the exact 40-demo subset from robopolicy, how to convert and validate it, which configs to use, and how to train and upload the models—is in the README. Just give it to your agent and have it follow the instructions.

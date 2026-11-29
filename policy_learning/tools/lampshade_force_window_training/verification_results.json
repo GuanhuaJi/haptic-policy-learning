@@ -1,0 +1,142 @@
+{
+  "validation_base_commit": "aba28bbcb3c3c42c3cec2189ec5eb46d7eb2c1f1",
+  "full_training_started": false,
+  "production_gpu_memory_and_speed_tested": false,
+  "smoke": {
+    "configs_parsed": 12,
+    "split_verified_for_all_configs": true,
+    "smoke_runs": [
+      {
+        "group": "haptic_fw64_nostate_delta",
+        "steps": 2,
+        "device": "cpu",
+        "batch_size": 1,
+        "validation_batches": 1,
+        "exit_code": 0,
+        "optimizer_steps_verified": true,
+        "checkpoint_reload_verified": true,
+        "finite_weights": true
+      },
+      {
+        "group": "haptic_fw256_nostate_delta",
+        "steps": 2,
+        "device": "cpu",
+        "batch_size": 1,
+        "validation_batches": 1,
+        "exit_code": 0,
+        "optimizer_steps_verified": true,
+        "checkpoint_reload_verified": true,
+        "finite_weights": true
+      },
+      {
+        "group": "haptic_fw64_state_absolute",
+        "steps": 2,
+        "device": "cpu",
+        "batch_size": 1,
+        "validation_batches": 1,
+        "exit_code": 0,
+        "optimizer_steps_verified": true,
+        "checkpoint_reload_verified": true,
+        "finite_weights": true
+      },
+      {
+        "group": "nonhaptic_fw256_nostate_delta",
+        "steps": 2,
+        "device": "cpu",
+        "batch_size": 1,
+        "validation_batches": 1,
+        "exit_code": 0,
+        "optimizer_steps_verified": true,
+        "checkpoint_reload_verified": true,
+        "finite_weights": true
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "group": "haptic_fw64_nostate_delta",
+      "episodes": 50,
+      "samples": 5107,
+      "force_window": 64,
+      "action_mode": "delta",
+      "use_state": false,
+      "train_episodes": 44,
+      "val_episodes": 6
+    },
+    {
+      "group": "haptic_fw256_nostate_delta",
+      "episodes": 50,
+      "samples": 5107,
+      "force_window": 256,
+      "action_mode": "delta",
+      "use_state": false,
+      "train_episodes": 44,
+      "val_episodes": 6
+    },
+    {
+      "group": "haptic_fw64_state_absolute",
+      "episodes": 50,
+      "samples": 5107,
+      "force_window": 64,
+      "action_mode": "absolute",
+      "use_state": true,
+      "train_episodes": 44,
+      "val_episodes": 6
+    },
+    {
+      "group": "nonhaptic_fw256_nostate_delta",
+      "episodes": 50,
+      "samples": 5108,
+      "force_window": 256,
+      "action_mode": "delta",
+      "use_state": false,
+      "train_episodes": 45,
+      "val_episodes": 5
+    }
+  ],
+  "window_checks": {
+    "all_causal_windows_verified_against_raw_csv": {
+      "haptic_fw64_nostate_delta": 5107,
+      "haptic_fw256_nostate_delta": 5107,
+      "haptic_fw64_state_absolute": 5107,
+      "nonhaptic_fw256_nostate_delta": 5108
+    },
+    "haptic_last64_equal": true,
+    "haptic_poses_states_timestamps_aligned": true,
+    "haptic_delta_absolute_roundtrip": true,
+    "nonhaptic_matches_previous_64_actions_states_times_and_window_tail": true
+  },
+  "raw_data": {
+    "batch_20261102-152529": {
+      "status_outcomes": {
+        "('incomplete', 'incomplete')": 9,
+        "('complete', 'success')": 50,
+        "('discarded', 'fail')": 21
+      },
+      "successful_episodes": 50,
+      "median_raw_hz": 124.6899001544779,
+      "median_mean_raw_hz": 124.72272006611291,
+      "median_command_duration_s": 9.9379931695,
+      "raw_window_median_first_to_last_s": {
+        "64": 0.5051189775,
+        "256": 2.044536097
+      },
+      "worst_raw_gap_ms": 15.20724
+    },
+    "batch_20261106-153546": {
+      "status_outcomes": {
+        "('complete', 'success')": 50,
+        "('discarded', 'fail')": 2
+      },
+      "successful_episodes": 50,
+      "median_raw_hz": 124.66102718950606,
+      "median_mean_raw_hz": 124.72181252045455,
+      "median_command_duration_s": 10.214597324,
+      "raw_window_median_first_to_last_s": {
+        "64": 0.5051223315,
+        "256": 2.0445433245
+      },
+      "worst_raw_gap_ms": 11.563011
+    }
+  }
+}

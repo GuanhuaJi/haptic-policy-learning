@@ -1,0 +1,1 @@
+fanuc_haptic_all_video_nearest_stride1

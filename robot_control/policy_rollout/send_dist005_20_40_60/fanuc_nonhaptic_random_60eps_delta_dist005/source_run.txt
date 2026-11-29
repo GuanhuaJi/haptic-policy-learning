@@ -1,0 +1,1 @@
+fanuc_nonhaptic_random_60eps_delta_dist005

@@ -1,0 +1,70 @@
+{
+  "source_release": "https://github.com/Jaackwaang/fanuc85-datasets/releases/tag/dataset-20261109-151755",
+  "archive_sha256": "d3ff5c1c82933b09a529ec3c73d76a1f41cdf990261c270617585805f71801ba",
+  "zip_crc_checked": true,
+  "full_training_started_for_this_batch": false,
+  "data": {
+    "episodes": 50,
+    "samples": 5116,
+    "action_mode": "absolute",
+    "force_shape": [
+      64,
+      6
+    ],
+    "train_episodes": 44,
+    "val_episodes": 6,
+    "median_raw_hz": 124.65395284024322,
+    "median_force_window_span_s": 0.5051205885,
+    "all_force_windows_match_causal_raw_history": true,
+    "absolute_position_labels_match_raw_targets": true,
+    "state_yaw_and_gripper_are_previous_commands": true,
+    "all_success_video_pairs_readable": true
+  },
+  "smoke": {
+    "clean_base_commit": "f11631b960f8c885ffbd6b274261cfe75c1d7dfa",
+    "all_three_production_configs_parsed": true,
+    "split_identical_across_seeds": true,
+    "full_training_started": false,
+    "runs": [
+      {
+        "seed": 0,
+        "device": "cpu",
+        "batch_size": 16,
+        "num_workers": 2,
+        "optimizer_steps": 2,
+        "validation_batches": 1,
+        "checkpoint_reload_verified": true,
+        "checkpoint_matches_resolved_config": true,
+        "finite_weights_and_losses": true,
+        "seconds": 25.24,
+        "amp": false
+      },
+      {
+        "seed": 1,
+        "device": "cpu",
+        "batch_size": 16,
+        "num_workers": 2,
+        "optimizer_steps": 2,
+        "validation_batches": 1,
+        "checkpoint_reload_verified": true,
+        "checkpoint_matches_resolved_config": true,
+        "finite_weights_and_losses": true,
+        "seconds": 24.72,
+        "amp": false
+      },
+      {
+        "seed": 2,
+        "device": "cpu",
+        "batch_size": 16,
+        "num_workers": 2,
+        "optimizer_steps": 2,
+        "validation_batches": 1,
+        "checkpoint_reload_verified": true,
+        "checkpoint_matches_resolved_config": true,
+        "finite_weights_and_losses": true,
+        "seconds": 24.99,
+        "amp": false
+      }
+    ]
+  }
+}

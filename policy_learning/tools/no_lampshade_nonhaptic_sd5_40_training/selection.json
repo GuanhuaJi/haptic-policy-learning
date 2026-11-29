@@ -1,0 +1,116 @@
+{
+  "source": "/home/guanhua/lamp_shade_force_comparison/first_contact_height_four_conditions/successful_demo_first_contact_heights.csv",
+  "condition": "nonhaptic_without_shade",
+  "contact_definition": "First sustained force >3N for >=80ms, 40ms Gaussian force smoothing; measured TCP Z; sample SD with n-1 denominator.",
+  "selection_rule": "Maximize number with sample SD<=5mm; among maximum-cardinality subsets choose minimum variance. Minimum-variance size-k subset is contiguous in sorted scalar heights.",
+  "original": {
+    "n": 50,
+    "mean_z_mm": -105.31333290032686,
+    "sample_std_mm": 7.028781291583943,
+    "sample_variance_mm2": 49.40376644492044,
+    "min_z_mm": -119.89734917766937,
+    "max_z_mm": -90.8624204243219
+  },
+  "selected": {
+    "n": 40,
+    "mean_z_mm": -106.7553652928796,
+    "sample_std_mm": 4.955121025487954,
+    "sample_variance_mm2": 24.553224377232798,
+    "min_z_mm": -114.01233059844398,
+    "max_z_mm": -96.55293490646912
+  },
+  "best_next_larger_count": 41,
+  "best_next_larger_sample_std_mm": 5.163607390551805,
+  "excluded": [
+    {
+      "episode": "episode_000006",
+      "contact_z_mm": -119.89734917766937
+    },
+    {
+      "episode": "episode_000019",
+      "contact_z_mm": -119.64264972955093
+    },
+    {
+      "episode": "episode_000037",
+      "contact_z_mm": -96.18837195729314
+    },
+    {
+      "episode": "episode_000005",
+      "contact_z_mm": -96.08561455336506
+    },
+    {
+      "episode": "episode_000046",
+      "contact_z_mm": -95.75549749449081
+    },
+    {
+      "episode": "episode_000015",
+      "contact_z_mm": -95.74691026178883
+    },
+    {
+      "episode": "episode_000020",
+      "contact_z_mm": -94.67305445279494
+    },
+    {
+      "episode": "episode_000048",
+      "contact_z_mm": -93.44592095479983
+    },
+    {
+      "episode": "episode_000042",
+      "contact_z_mm": -93.15424429508379
+    },
+    {
+      "episode": "episode_000053",
+      "contact_z_mm": -90.8624204243219
+    }
+  ],
+  "alternative_original_mean_plusminus5mm": {
+    "n": 23,
+    "mean_z_mm": -106.41929637162916,
+    "sample_std_mm": 2.45143874685686,
+    "sample_variance_mm2": 6.009551929591132,
+    "min_z_mm": -110.19360930943691,
+    "max_z_mm": -102.26518414796003
+  },
+  "selected_episode_ids": [
+    "episode_000001",
+    "episode_000002",
+    "episode_000004",
+    "episode_000007",
+    "episode_000008",
+    "episode_000009",
+    "episode_000010",
+    "episode_000011",
+    "episode_000012",
+    "episode_000013",
+    "episode_000014",
+    "episode_000016",
+    "episode_000017",
+    "episode_000021",
+    "episode_000022",
+    "episode_000023",
+    "episode_000024",
+    "episode_000025",
+    "episode_000026",
+    "episode_000027",
+    "episode_000028",
+    "episode_000029",
+    "episode_000030",
+    "episode_000031",
+    "episode_000032",
+    "episode_000033",
+    "episode_000034",
+    "episode_000035",
+    "episode_000036",
+    "episode_000038",
+    "episode_000039",
+    "episode_000040",
+    "episode_000041",
+    "episode_000043",
+    "episode_000044",
+    "episode_000047",
+    "episode_000049",
+    "episode_000050",
+    "episode_000051",
+    "episode_000052"
+  ]
+}

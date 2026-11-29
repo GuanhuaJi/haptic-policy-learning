@@ -1,0 +1,53 @@
+{
+  "repo": "YixiaoWang7/robopolicy",
+  "branch": "JGH",
+  "batch": "batch_20261110-162507",
+  "collection": "haptic, lampshade removed (requester-supplied labels)",
+  "source_release": "https://github.com/Jaackwaang/fanuc85-datasets/releases/tag/dataset-20261110-162507",
+  "archive_sha256": "657daef5a69725b351cccb70fb8019822530fa3862b688f7b52fbe688e79179a",
+  "data_release_tag": "fanuc85-no-lampshade-haptic-data-20261110",
+  "model_release_tag": "fanuc85-no-lampshade-haptic-state20-20261110-3seeds",
+  "run_root": "runs/no_lampshade_haptic_state20",
+  "asset_prefix": "no_lampshade_haptic_state20",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps": 100000,
+  "success": 50,
+  "discarded": 0,
+  "incomplete": 7,
+  "expected_samples": 5366,
+  "force_window": 64,
+  "use_state": true,
+  "action_mode": "absolute",
+  "data_dir": "datasets/fanuc85_batch_20261110_50success_10hz_fw64_absolute_causal",
+  "task_slug": "fanuc85_batch_20261110_50success_10hz_causal",
+  "train_episodes": 43,
+  "val_episodes": 7,
+  "val_demo_keys": [
+    "demo_000002",
+    "demo_000014",
+    "demo_000018",
+    "demo_000021",
+    "demo_000035",
+    "demo_000038",
+    "demo_000039"
+  ],
+  "converter": {
+    "path": "tools/lampshade_force_window_training/convert_fanuc_batch_to_robopolicy.py",
+    "sha256": "b7c0d479d6aeebb8c786bab563d4e3da4d9b7aea5fc2117822bd725c69deb638",
+    "upstream_repo": "RyogaYuzawa/FANUC85_Control",
+    "upstream_commit": "8abaecfedc341046e708607b4234f628092ac731"
+  },
+  "val_episode_ids": [
+    "episode_000003",
+    "episode_000017",
+    "episode_000021",
+    "episode_000024",
+    "episode_000040",
+    "episode_000043",
+    "episode_000044"
+  ]
+}

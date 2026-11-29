@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Logs / runtime output
+log/
+dataset/
+deploy_recordings/
+deploy_results_*/
+*.log
+/fanuc_haptic_*/
+/fanuc_square_*/
+/all_episodes_*/
+/send_*/
+/line_vision_noforce_release/
+/square_vision_noforce_release/
+/deploy_recordings_bundle_*/
+/square_gate_final_for_send_extracted/
+*.tar
+*.tar.gz
+
+# Local training/deployment artifacts
+checkpoints/
+ckpt_final.pt
+run_config.resolved.json
+command.txt
+
+# Marker detector debug captures
+marker_detector/d435_*.png
+marker_detector/d435_*.json
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json

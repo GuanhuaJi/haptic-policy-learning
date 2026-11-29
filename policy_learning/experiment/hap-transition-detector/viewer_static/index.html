@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Held-out Transition Detector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Held-out Transition Detector</h1>
+      <p>Video synchronized with force-only model-head probability · test split only</p>
+    </div>
+    <div id="modelBadge" class="model-badge">Loading…</div>
+  </header>
+
+  <nav class="controls" aria-label="Test episode controls">
+    <div id="domainTabs" class="domain-tabs"></div>
+    <button id="previousButton" type="button" aria-label="Previous episode">← Previous</button>
+    <select id="episodeSelect" aria-label="Held-out test episode"></select>
+    <button id="nextButton" type="button" aria-label="Next episode">Next →</button>
+  </nav>
+
+  <main>
+    <section class="video-panel">
+      <video id="episodeVideo" controls playsinline preload="metadata"></video>
+      <div id="videoStatus" class="video-status">Select a test episode</div>
+      <div class="readout" aria-live="polite">
+        <span id="episodeName">—</span>
+        <span>Force time <strong id="forceTime">—</strong></span>
+        <span>P(rotation) <strong id="currentProbability">—</strong></span>
+        <span>Predicted phase <strong id="currentPhase">—</strong></span>
+      </div>
+    </section>
+
+    <section class="graph-panel">
+      <div class="graph-heading">
+        <div>
+          <h2>Realtime model-head output</h2>
+          <p>The curve is revealed causally as the video plays. Click the graph to seek.</p>
+        </div>
+        <div class="legend">
+          <span><i class="mean"></i>5-seed mean</span>
+          <span><i class="range"></i>seed range</span>
+          <span><i class="reviewed"></i>GT transition</span>
+          <span><i class="predicted"></i>predicted transition</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="probabilityChart"></canvas>
+        <div id="chartEmpty" class="chart-empty">Loading held-out prediction…</div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

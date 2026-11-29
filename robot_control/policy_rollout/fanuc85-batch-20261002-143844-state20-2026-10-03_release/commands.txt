@@ -1,0 +1,18 @@
+# FANUC85 batch_20261002-143844 deployment commands
+#
+# Run ONE command at a time from /home/msc/Desktop/FANUC85_Control.
+# Do not run run-robot-controller.sh simultaneously; the policy client owns
+# the FANUC RTOS UDP ports. Space starts a rollout; r stops and returns to the
+# locked batch anchor; q quits.
+
+# 10 Hz, chunk 16, seed 0
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_10hz_chunk16_state20_lstm_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_10hz_chunk16_state20_lstm_seed0.json ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20261002-143844/anchor.json --action-mode absolute --rotation-encoding quat --control-hz 10 --exec-steps 16
+
+# 10 Hz, chunk 16, seed 42
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_10hz_chunk16_state20_lstm_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_10hz_chunk16_state20_lstm_seed42.json ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20261002-143844/anchor.json --action-mode absolute --rotation-encoding quat --control-hz 10 --exec-steps 16
+
+# 30 Hz, chunk 48, seed 0
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_30hz_chunk48_state20_lstm_seed0_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_30hz_chunk48_state20_lstm_seed0.json ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20261002-143844/anchor.json --action-mode absolute --rotation-encoding quat --control-hz 30 --exec-steps 48
+
+# 30 Hz, chunk 48, seed 42
+CHECKPOINT=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_30hz_chunk48_state20_lstm_seed42_ckpt_final.pt CONFIG=/home/msc/Desktop/FANUC85_Control/policy_rollout/fanuc85-batch-20261002-143844-state20-2026-10-03_release/batch_20261002_30hz_chunk48_state20_lstm_seed42.json ./run-policy-client.sh --anchor /home/msc/Desktop/FANUC85_Control/dataset/batch_20261002-143844/anchor.json --action-mode absolute --rotation-encoding quat --control-hz 30 --exec-steps 48

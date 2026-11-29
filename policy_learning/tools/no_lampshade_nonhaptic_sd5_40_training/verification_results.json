@@ -1,0 +1,56 @@
+{
+  "clean_base_commit": "43d813b6ce4b2e60c80a7e56fb79bdd0ade89b21",
+  "production_configs_loaded": 3,
+  "production_steps": 100000,
+  "production_amp": true,
+  "retained_hdf5_arrays_equal_original": true,
+  "data": {
+    "episodes": 40,
+    "samples": 4123,
+    "action_mode": "absolute",
+    "force_shape": [
+      64,
+      6
+    ],
+    "train_episodes": 36,
+    "val_episodes": 4,
+    "median_raw_hz": 124.65395284024322,
+    "median_force_window_span_s": 0.5051203295,
+    "all_force_windows_match_causal_raw_history": true,
+    "absolute_position_labels_match_raw_targets": true,
+    "state_yaw_and_gripper_are_previous_commands": true,
+    "all_success_video_pairs_readable": true,
+    "selected_sample_std_mm": 4.955121025487954,
+    "train_sample_std_mm": 5.0951479968
+  },
+  "smoke_runs": [
+    {
+      "seed": 0,
+      "steps": 2,
+      "batch_size": 16,
+      "loader_workers": 2,
+      "train_validation_checkpoint_reload": "passed",
+      "checkpoint_sha256": "aa20f7bd5b1193df2dc691195dc13be5b0ee021a64afa957a8c6dfa39da4b457"
+    },
+    {
+      "seed": 1,
+      "steps": 2,
+      "batch_size": 16,
+      "loader_workers": 2,
+      "train_validation_checkpoint_reload": "passed",
+      "checkpoint_sha256": "162ff265ed832490afa83a2d8291f0b61ef5642543d8fbbe86974e8d8c36e476"
+    },
+    {
+      "seed": 2,
+      "steps": 2,
+      "batch_size": 16,
+      "loader_workers": 2,
+      "train_validation_checkpoint_reload": "passed",
+      "checkpoint_sha256": "23264b40ed12267f734325065770c947d9b9963bcf09bb6da52f78aa9e080255"
+    }
+  ],
+  "full_training_launched_locally": false,
+  "scope": "Smoke only: CPU, 2 steps, AMP off, zero warmup; production settings unchanged. Does not establish convergence or GPU speed.",
+  "scheduler_tests_passed": 3,
+  "publisher_rejects_two_step_smoke_checkpoint": true
+}
