@@ -1,6 +1,6 @@
 # Third-party and contributor notices
 
-This is a private local assembly, not a public open-source release. No blanket license has been assigned.
+This is a public research-code snapshot. No blanket license has been assigned; public access does not itself grant reuse or redistribution rights.
 
 The three upstream repositories were private when inspected. Preserve their existing authorship and source notices. Confirm distribution rights with the contributors before a public release.
 

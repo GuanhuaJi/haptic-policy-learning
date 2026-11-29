@@ -1,4 +1,4 @@
-# Release draft notes
+# Integration notes
 
 ## Changes made
 
@@ -19,7 +19,7 @@
 - Review inherited machine-specific addresses and paths in legacy scripts/docs; the root wrappers do not make every historical script portable.
 - Review remaining third-party source and local configuration material before publication.
 
-No remote repository has been created and nothing has been uploaded. Static checks cannot establish that independently fetched branch tips are behaviorally compatible; the commits are pinned for the hardware integration review.
+Public repository: https://github.com/GuanhuaJi/haptic-policy-learning. This is a code snapshot, not a tagged software release. Static checks cannot establish that independently fetched branch tips are behaviorally compatible; the commits are pinned for the hardware integration review.
 
 ## Known inherited configuration issue
 
