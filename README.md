@@ -1,6 +1,6 @@
 # Haptic Policy Learning
 
-Code for **When Vision Falls Short: Haptic Feedback in Demonstrations for Contact-Rich Manipulation**.
+Code for **Beyond Task Success: How Haptic Feedback Shapes Demonstrations for Robot Learning**.
 
 This repository brings together haptic demonstration collection, FANUC robot control, and flow-matching policy learning. This public code snapshot is assembled from the three collaborators' `JGH` branches. The unified layout has not yet been validated end-to-end on the robot.
 
@@ -124,6 +124,6 @@ Data, trained checkpoints, and vendor components are intentionally not bundled. 
 
 ## Authors and licensing
 
-The manuscript's current author list is Guanhua Ji, Yixiao Wang, Ryoga Yuzawa, Jiake Wang, Boyuan Liang, Mingrui Yu, and Masayoshi Tomizuka. Guanhua Ji and Yixiao Wang contributed equally. Code originates from repositories maintained by Ryoga Yuzawa and Yixiao Wang, including the `JGH` branch contributions; authorship and existing source notices are preserved.
+The manuscript's current author list is Guanhua Ji, Yixiao Wang, Boyuan Liang, Ryoga Yuzawa, Jiake Wang, Mingrui Yu, and Masayoshi Tomizuka. Guanhua Ji and Yixiao Wang contributed equally. Code originates from repositories maintained by Ryoga Yuzawa and Yixiao Wang, including the `JGH` branch contributions; authorship and existing source notices are preserved.
 
 No new blanket open-source license is granted by this repository. Existing contributor and third-party rights remain applicable. Public access does not itself grant redistribution rights. See [THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
