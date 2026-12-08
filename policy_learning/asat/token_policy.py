@@ -142,18 +142,42 @@ class TokenARTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
         return torch.from_numpy(x01).to(device=dev, dtype=robot_state.dtype)
 
 
+class SplineFMTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
+    """RoboPolicy's flow-matching transformer policy, unchanged, predicting the 11 x 6 ASAT control points
+    (minmax scale, asat/token_codecs.SplineCtrl) instead of the 16 x 8 action chunk; generate_actions decodes the
+    sampled control points to the (B, 16, 8) chunk."""
+
+    def __init__(self, *, ctrl, **kwargs) -> None:
+        kwargs.update(action_dim=ctrl.dim, horizon=ctrl.n_ctrl)
+        super().__init__(**kwargs)
+        self.ctrl = ctrl
+        self._architecture_config["spline_fm"] = ctrl.info()
+
+    def compute_loss(self, actions: Tensor, robot_state: Tensor, images: Tensor, task_indices: Tensor,
+                     force: Tensor | None = None, flow_algo=None, ctrl: Tensor | None = None) -> Tensor:
+        if ctrl is None:
+            raise ValueError("ctrl missing: train through asat/train_token_policy.py (TokenInputAdapter)")
+        return super().compute_loss(actions=ctrl.to(actions.device, actions.dtype), robot_state=robot_state,
+                                    images=images, task_indices=task_indices, force=force, flow_algo=flow_algo)
+
+    def generate_actions(self, **kwargs) -> Tensor:
+        return self.ctrl.decode(super().generate_actions(**kwargs))
+
+
 @dataclass
 class TokenInputAdapter:
-    """ImageInputAdapter + the sample's precomputed token canvas (looked up by demo_key / frame_idx). Every lookup is
-    checked against the batch: the table's chunk must equal batch['actions'] (processor minmax space)."""
+    """ImageInputAdapter + the sample's precomputed target (token canvas, or spline control points with
+    out_key='ctrl'), looked up by demo_key / frame_idx. Every lookup is checked against the batch: the table's chunk
+    must equal batch['actions'] (processor minmax space)."""
     base: Any
     table: Any
     atol: float = 1e-4
+    out_key: str = "token_ids"
 
     def pack_train(self, batch: dict[str, Any]) -> dict[str, Tensor]:
         out = self.base.pack_train(batch)
         acts = out["actions"]
-        out["token_ids"] = self.table.lookup(batch["demo_key"], batch["frame_idx"]).to(acts.device)
+        out[self.out_key] = self.table.lookup(batch["demo_key"], batch["frame_idx"]).to(acts.device)
         ref = self.table.lookup_chunk(batch["demo_key"], batch["frame_idx"]).to(acts.device, acts.dtype)
         err = (ref - acts).abs().max().item()
         if err > self.atol:

@@ -5,8 +5,9 @@
 #
 # rep: fm_raw (original flow matching, RoboPolicy's own trainer) | bin | beast | asat | fast | acodec2 | oat
 # Config: asat/configs/haptic_with_shade/<rep>/seed<seed>.json (asat/make_configs.py). Output: runs/asat_policies/...
-# Prerequisites: the dataset (tools/lamp_four_conditions_6seeds_training/prepare_data.py --group haptic_with_shade)
-# and the representations (asat/build_fixed_reps.py, build_fast.py, build_acodec2.py, oat_train.sh + build_oat.py).
+# Prerequisites: the dataset (tools/lamp_four_conditions_6seeds_training/prepare_data.py --group haptic_with_shade),
+# the fixed training pairs (asat/build_pairs.py; pass --online to decode video online instead) and the
+# representations (asat/build_fixed_reps.py, build_fast.py, build_acodec2.py, oat_train.sh + build_oat.py).
 set -euo pipefail
 REP=${1:?rep}; SEED=${2:?seed}; GPU=${3:?gpu}; shift 3
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -21,10 +22,6 @@ export AC2_PY=$BSPLINE_REPO/third_party/envs/conda/exp-ac2/bin/python AC2_PYTHON
 PY=$PL/.venv/bin/python
 OUT=$PL/runs/asat_policies/haptic_with_shade/$REP/seed$SEED
 mkdir -p "$OUT"
-if [ "$REP" = fm_raw ]; then
-  CMD=("$PY" scripts/policies/test_robot_flow_trainer_v2.py --config "$CFG" "$@")
-else
-  CMD=("$PY" asat/train_token_policy.py --rep "$REP" --config "$CFG" "$@")
-fi
+CMD=("$PY" asat/train_token_policy.py --rep "$REP" --config "$CFG" "$@")   # fm_raw = original FM model
 echo "[asat/train.sh] $(date -u +%FT%TZ) GPU=$GPU ${CMD[*]}" | tee -a "$OUT/launch.log"
 exec "${CMD[@]}" >> "$OUT/train.log" 2>&1

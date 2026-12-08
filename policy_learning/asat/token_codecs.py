@@ -212,6 +212,35 @@ def _instantiate(cfg):
     return cfg
 
 
+class SplineCtrl:
+    """Continuous ASAT / BEAST control points for flow matching: target = control points in RoboPolicy's minmax scale
+    (ctrl01 = (ctrl + 1) / 2, 11 x 6 active dims). The basis rows sum to 1, so B @ ctrl01 = x01 exactly (the affine
+    map commutes); decode pads qx = qy = 0."""
+
+    def __init__(self, name: str, reps_dir: str | Path):
+        self.name, self.reps_dir = name, Path(reps_dir)
+        z = np.load(self.reps_dir / f"{name}.npz")
+        self.B = torch.from_numpy(z["B"].astype(np.float32))                              # (16, 11)
+        assert np.allclose(z["B"].sum(1), 1.0)
+        self._rows = (z["ctrl"].astype(np.float32) + 1.0) * 0.5                            # (N, 11, 6)
+        self.n_ctrl, self.dim = int(self._rows.shape[1]), int(self._rows.shape[2])
+
+    def table(self) -> TokenTable:
+        t = TokenTable(self.reps_dir, np.zeros((len(self._rows), 1)))
+        t.rows = torch.from_numpy(self._rows)
+        return t
+
+    def decode(self, ctrl01: torch.Tensor) -> torch.Tensor:
+        """(B, 11, 6) -> (B, 16, 8) in RoboPolicy's minmax action space."""
+        x = torch.einsum("hk,bka->bha", self.B.to(ctrl01.device, ctrl01.dtype), ctrl01)
+        out = x.new_zeros(x.shape[0], x.shape[1], 8)
+        out[..., C.ACTIVE] = x
+        return out
+
+    def info(self) -> dict:
+        return dict(rep=f"{self.name}_fm", reps_dir=str(self.reps_dir), n_ctrl=self.n_ctrl, dim=self.dim)
+
+
 REPS = {"bin": BinCodec, "beast": SplineCodec, "asat": SplineCodec, "fast": FastCodec, "acodec2": ACodec2Codec,
         "oat": OatCodec}
 
