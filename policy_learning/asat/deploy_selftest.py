@@ -25,8 +25,11 @@ def main() -> None:
     rng = np.random.default_rng(0)
     rows = []
     for run in runs:
-        ckpt = run / "checkpoints/ckpt_final.pt"
-        rt = AsatPolicyRuntime(checkpoint=ckpt, config=run / "run_config.resolved.json")
+        if run.suffix == ".pt":                                   # released checkpoint: <name>_ckpt_final.pt + <name>.json
+            ckpt, cfg = run, run.with_name(run.name.replace("_ckpt_final.pt", ".json"))
+        else:                                                     # training run dir
+            ckpt, cfg = run / "checkpoints/ckpt_final.pt", run / "run_config.resolved.json"
+        rt = AsatPolicyRuntime(checkpoint=ckpt, config=cfg)
         st = np.array([0.52, 0.025, -0.05, 0, 0, -0.12, 0.99, 0.0, 0.0], np.float32)
         obs = dict(external_bgr=[rng.integers(0, 255, (480, 640, 3), dtype=np.uint8) for _ in range(2)],
                    wrist_bgr=[rng.integers(0, 255, (480, 640, 3), dtype=np.uint8) for _ in range(2)],

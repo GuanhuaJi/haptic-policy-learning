@@ -38,7 +38,12 @@ from policies.training.robot_processor import RobotProcessor  # noqa: E402
 
 
 def _reps_dir(info: dict) -> str:
-    return os.environ.get("ASAT_REPS_DIR") or info["reps_dir"]
+    """$ASAT_REPS_DIR, else the run's reps dir if it exists here, else the copy committed in this branch."""
+    if os.environ.get("ASAT_REPS_DIR"):
+        return os.environ["ASAT_REPS_DIR"]
+    if info.get("reps_dir") and Path(info["reps_dir"]).is_dir():
+        return info["reps_dir"]
+    return str(HERE / "artifacts" / info.get("group", "haptic_with_shade"))
 
 
 def train_info(ckpt: Path) -> dict:
@@ -46,6 +51,9 @@ def train_info(ckpt: Path) -> dict:
     asat/train_token_policy.py; RoboPolicy checkpoints do not store it), else the original flow model."""
     if os.environ.get("ASAT_REP"):
         return {"rep": os.environ["ASAT_REP"], "reps_dir": os.environ.get("ASAT_REPS_DIR", "")}
+    side = ckpt.parent / ckpt.name.replace("_ckpt_final.pt", "_info.json")      # released checkpoints
+    if side != ckpt and side.exists():
+        return json.loads(side.read_text())
     for d in (ckpt.parent, ckpt.parent.parent):
         p = d / "asat_train_info.json"
         if p.exists():

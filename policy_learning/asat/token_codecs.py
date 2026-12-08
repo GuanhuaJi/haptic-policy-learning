@@ -114,15 +114,13 @@ def _byte_decoder() -> dict:
 
 
 class FastCodec(Codec):
-    """Official FAST processor (BSplineEncoder third_party/ref_code/fast). Lenient decode as in our ArmTrack wrapper:
+    """Official FAST processor (vendored in asat/vendor/fast; $FAST_DIR overrides). Lenient decode as in our ArmTrack wrapper:
     a stream whose BPE decode does not give exactly 16 x 6 DCT symbols is truncated / zero-filled and flagged."""
     variable = True
 
     def __init__(self, name, reps_dir, fast_dir: str | None = None):
         super().__init__(name, reps_dir)
-        fast_dir = fast_dir or os.environ.get("FAST_DIR")
-        if not fast_dir:
-            raise ValueError("FAST codec needs --fast-dir / FAST_DIR (BSplineEncoder third_party/ref_code/fast)")
+        fast_dir = fast_dir or os.environ.get("FAST_DIR") or str(HERE / "vendor/fast")    # official processor, vendored
         sys.path.insert(0, fast_dir)
         from processing_action_tokenizer import UniversalActionProcessor
         self.proc = UniversalActionProcessor.from_pretrained(str(self.reps_dir / "fast_tokenizer"))
@@ -215,20 +213,22 @@ class FastCodec(Codec):
 
 
 class ACodec2Codec(Codec):
-    """Official ActionCodec2 decode. The package needs Python >= 3.12 (ActionCodec2 env), so decoding runs in a
-    persistent worker (asat/acodec2_worker.py) started with $AC2_PY; streams go over stdin / stdout as JSON lines."""
+    """Official ActionCodec2 decode + grammar. The package needs Python >= 3.12, so it runs in a persistent worker
+    (asat/acodec2_worker.py) in asat/.venv-ac2 (built from the vendored source by asat/setup_deploy.sh; $AC2_PY
+    overrides); streams go over stdin / stdout as JSON lines."""
     variable = True
 
     def __init__(self, name, reps_dir, ac2_py: str | None = None):
         super().__init__(name, reps_dir)
-        ac2_py = ac2_py or os.environ.get("AC2_PY")
+        local = HERE / ".venv-ac2/bin/python"                       # asat/setup_deploy.sh (vendor/actioncodec2)
+        ac2_py = ac2_py or os.environ.get("AC2_PY") or (str(local) if local.exists() else None)
         if not ac2_py:
-            raise ValueError("ActionCodec2 codec needs AC2_PY (source BSplineEncoder third_party/scripts/env_ac2.sh)")
+            raise ValueError("ActionCodec2 needs its Python 3.12 env: run asat/setup_deploy.sh (or set AC2_PY)")
         rep = json.loads((self.reps_dir / "report_acodec2.json").read_text())
         self.mid, self.yaw_mid = np.array(rep["mid"]), float(rep["yaw_mid"])
         idx = np.load(self.reps_dir / "index.npz")
         self.lo, self.hi = idx["lo"].astype(np.float64), idx["hi"].astype(np.float64)
-        env = dict(os.environ, PYTHONPATH=os.environ.get("AC2_PYTHONPATH", os.environ.get("PYTHONPATH", "")))
+        env = dict(os.environ, PYTHONPATH=os.environ.get("AC2_PYTHONPATH", ""))
         self.proc = subprocess.Popen([ac2_py, str(HERE / "acodec2_worker.py"), str(self.reps_dir / "acodec2_tokenizer")],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env=env)
 
@@ -266,24 +266,27 @@ class OatCodec(Codec):
 
     def __init__(self, name, reps_dir, oat_dir: str | None = None, device: str = "cpu"):
         super().__init__(name, reps_dir)
+        self.device, self.traced = device, None
+        ts = self.reps_dir / "oat_decoder_b1.ts"                 # asat/export_oat_decoder.py: needs only torch
+        if ts.exists() and not os.environ.get("ASAT_OAT_EAGER"):
+            self.traced = torch.jit.load(str(ts), map_location=device)
+            return
         oat_dir = oat_dir or os.environ.get("OAT_DIR")
         if not oat_dir:
-            raise ValueError("OAT codec needs OAT_DIR (BSplineEncoder third_party/ref_code/oat)")
+            raise ValueError("OAT codec needs oat_decoder_b1.ts in the reps dir, or OAT_DIR (the OAT code)")
         sys.path.insert(0, oat_dir)
         blob = torch.load(self.reps_dir / "oat_tokenizer.pt", map_location="cpu", weights_only=True)
         self.model = _instantiate(blob["cfg"])
         self.model.load_state_dict(blob["state_dict"])
         self.model.eval().requires_grad_(False).to(device)
-        self.device = device
-
-    def to(self, device):
-        self.model.to(device); self.device = device
-        return self
 
     def decode(self, rows):
         t = torch.as_tensor(np.clip(np.asarray(rows, np.int64), 0, self.vocab - 1), device=self.device)
         with torch.no_grad():
-            xn = self.model.detokenize(t).float().cpu().numpy()
+            if self.traced is not None:                              # traced at batch 1: one row at a time
+                xn = torch.cat([self.traced(t[i:i + 1]) for i in range(len(t))]).float().cpu().numpy()
+            else:
+                xn = self.model.detokenize(t).float().cpu().numpy()
         return _x01(xn), np.ones(len(rows), bool)
 
 

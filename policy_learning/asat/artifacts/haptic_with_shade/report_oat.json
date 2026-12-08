@@ -1,0 +1,20 @@
+{
+ "ckpt": "/scratch/wangpc/BSplineEncoder/third_party/ref_code/haptic-policy-learning/policy_learning/runs/asat_reps/haptic_with_shade/oat_run_6d/checkpoints/latest.ckpt",
+ "global_step": 70013,
+ "tokens": 32,
+ "vocab": 1000,
+ "recon": {
+  "pos_rmse_mm": 2.6003436975656964,
+  "pos_max_mm": 23.155556634650267,
+  "yaw_rmse_deg": 0.8155361794282225,
+  "yaw_max_deg": 9.27753689404701,
+  "gripper_err_frac": 0.0
+ },
+ "recon_val": {
+  "pos_rmse_mm": 4.163746308021788,
+  "pos_max_mm": 23.155556634650267,
+  "yaw_rmse_deg": 1.366278290887397,
+  "yaw_max_deg": 9.27753689404701,
+  "gripper_err_frac": 0.0
+ }
+}

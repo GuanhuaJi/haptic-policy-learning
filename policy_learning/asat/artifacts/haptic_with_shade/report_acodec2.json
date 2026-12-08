@@ -1,0 +1,104 @@
+{
+ "template": "/scratch/wangpc/BSplineEncoder/third_party/data/hf_actioncodec2/variants/paper-o1-5mm-4k-2bin-1p2ms/profiles/eef/config.yaml",
+ "input": "pos - mid (m) | rotvec (0,0,yaw - yaw_mid) | gripper",
+ "mid": [
+  0.5180034041404724,
+  0.02442377805709839,
+  -0.05169186368584633,
+  0.0,
+  0.0,
+  -0.12436126917600632,
+  0.9615637063980103,
+  0.5
+ ],
+ "yaw_mid": -0.2584675784945386,
+ "bounds_order1": {
+  "min": [
+   -0.007465302478522062,
+   -0.010082914493978024,
+   -0.07943940162658691,
+   0.0,
+   0.0,
+   -0.5308523178100586
+  ],
+  "max": [
+   0.023757992312312126,
+   0.008196541108191013,
+   0.07943940907716751,
+   0.0,
+   0.0,
+   0.5308523178100586
+  ]
+ },
+ "sweep": [
+  {
+   "k": 0.065,
+   "error": "ConfigError('train.bpe.spatial_vocab_size must be at least the 2462 primitive atoms')"
+  },
+  {
+   "k": 0.07,
+   "error": "ConfigError('train.bpe.spatial_vocab_size must be at least the 2288 primitive atoms')"
+  },
+  {
+   "k": 0.075,
+   "error": "ConfigError('train.bpe.spatial_vocab_size must be at least the 2135 primitive atoms')"
+  },
+  {
+   "k": 0.08,
+   "tol_mm": 0.4,
+   "tol_rad": 0.0016,
+   "mean": 22.716784129470113,
+   "p99": 38.0,
+   "max": 43,
+   "s": 0.4
+  },
+  {
+   "k": 0.09,
+   "tol_mm": 0.44999999999999996,
+   "tol_rad": 0.0018,
+   "mean": 19.0409814669799,
+   "p99": 34.0,
+   "max": 44,
+   "s": 0.3
+  },
+  {
+   "k": 0.1,
+   "tol_mm": 0.5,
+   "tol_rad": 0.002,
+   "mean": 16.35943617854346,
+   "p99": 32.0,
+   "max": 40,
+   "s": 0.3
+  }
+ ],
+ "chosen": {
+  "k": 0.08,
+  "tol_mm": 0.4,
+  "tol_rad": 0.0016,
+  "mean": 22.716784129470113,
+  "p99": 38.0,
+  "max": 43,
+  "s": 0.4
+ },
+ "tokens_all": {
+  "mean": 23.53959146201515,
+  "p99": 41.0,
+  "max": 46
+ },
+ "tokens_val_mean": 29.53231939163498,
+ "recon": {
+  "pos_rmse_mm": 0.38895235865174727,
+  "pos_max_mm": 0.6656510554148141,
+  "yaw_rmse_deg": 0.030345734210897767,
+  "yaw_max_deg": 0.05277892046037626,
+  "gripper_err_frac": 0.0
+ },
+ "recon_val": {
+  "pos_rmse_mm": 0.3932777827402572,
+  "pos_max_mm": 0.6328538738615329,
+  "yaw_rmse_deg": 0.029889781339676368,
+  "yaw_max_deg": 0.05265951913695625,
+  "gripper_err_frac": 0.0
+ },
+ "fingerprint": "3a9b15ea0aaacf51f626b8c8e9e615f86f6e965e7dbf68295f09afacd8545504"
+}

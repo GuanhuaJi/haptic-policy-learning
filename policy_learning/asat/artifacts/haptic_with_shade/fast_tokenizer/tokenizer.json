@@ -1,0 +1,3931 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "ByteLevel",
+    "add_prefix_space": false,
+    "trim_offsets": true,
+    "use_regex": true
+  },
+  "post_processor": {
+    "type": "ByteLevel",
+    "add_prefix_space": true,
+    "trim_offsets": false,
+    "use_regex": true
+  },
+  "decoder": {
+    "type": "ByteLevel",
+    "add_prefix_space": true,
+    "trim_offsets": true,
+    "use_regex": true
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": null,
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "\u0000": 0,
+      "\u0001": 1,
+      "\u0002": 2,
+      "\u0003": 3,
+      "\u0004": 4,
+      "\u0005": 5,
+      "\u0006": 6,
+      "\u0007": 7,
+      "\b": 8,
+      "\t": 9,
+      "\n": 10,
+      "\u000b": 11,
+      "\f": 12,
+      "\r": 13,
+      "\u000e": 14,
+      "\u000f": 15,
+      "\u0010": 16,
+      "\u0011": 17,
+      "\u0012": 18,
+      "\u0013": 19,
+      "\u0014": 20,
+      "\u0015": 21,
+      "\u0016": 22,
+      "\u0017": 23,
+      "\u0018": 24,
+      "\u0019": 25,
+      "\u001a": 26,
+      "\u001b": 27,
+      "\u001c": 28,
+      "\u001d": 29,
+      "\u001e": 30,
+      "\u001f": 31,
+      " ": 32,
+      "!": 33,
+      "\"": 34,
+      "#": 35,
+      "$": 36,
+      "%": 37,
+      "&": 38,
+      "'": 39,
+      "(": 40,
+      ")": 41,
+      "*": 42,
+      "+": 43,
+      ",": 44,
+      "-": 45,
+      ".": 46,
+      "/": 47,
+      "0": 48,
+      "1": 49,
+      "2": 50,
+      "3": 51,
+      "4": 52,
+      "5": 53,
+      "6": 54,
+      "7": 55,
+      "8": 56,
+      "9": 57,
+      ":": 58,
+      ";": 59,
+      "<": 60,
+      "=": 61,
+      ">": 62,
+      "?": 63,
+      "@": 64,
+      "A": 65,
+      "B": 66,
+      "C": 67,
+      "D": 68,
+      "E": 69,
+      "F": 70,
+      "G": 71,
+      "H": 72,
+      "I": 73,
+      "J": 74,
+      "K": 75,
+      "L": 76,
+      "M": 77,
+      "N": 78,
+      "O": 79,
+      "P": 80,
+      "Q": 81,
+      "R": 82,
+      "S": 83,
+      "T": 84,
+      "U": 85,
+      "V": 86,
+      "W": 87,
+      "X": 88,
+      "Y": 89,
+      "Z": 90,
+      "[": 91,
+      "\\": 92,
+      "]": 93,
+      "^": 94,
+      "_": 95,
+      "`": 96,
+      "a": 97,
+      "b": 98,
+      "c": 99,
+      "d": 100,
+      "e": 101,
+      "f": 102,
+      "g": 103,
+      "h": 104,
+      "i": 105,
+      "j": 106,
+      "k": 107,
+      "l": 108,
+      "m": 109,
+      "n": 110,
+      "o": 111,
+      "p": 112,
+      "q": 113,
+      "r": 114,
+      "s": 115,
+      "t": 116,
+      "u": 117,
+      "v": 118,
+      "w": 119,
+      "x": 120,
+      "y": 121,
+      "z": 122,
+      "{": 123,
+      "|": 124,
+      "}": 125,
+      "~": 126,
+      "": 127,
+      "": 128,
+      "": 129,
+      "": 130,
+      "": 131,
+      "": 132,
+      "": 133,
+      "": 134,
+      "": 135,
+      "": 136,
+      "": 137,
+      "": 138,
+      "": 139,
+      "": 140,
+      "": 141,
+      "": 142,
+      "": 143,
+      "": 144,
+      "": 145,
+      "": 146,
+      "": 147,
+      "": 148,
+      "": 149,
+      "": 150,
+      "": 151,
+      "": 152,
+      "": 153,
+      "": 154,
+      "": 155,
+      "": 156,
+      "": 157,
+      "": 158,
+      "": 159,
+      " ": 160,
+      "¡": 161,
+      "¢": 162,
+      "£": 163,
+      "¤": 164,
+      "¥": 165,
+      "¦": 166,
+      "§": 167,
+      "¨": 168,
+      "©": 169,
+      "ª": 170,
+      "«": 171,
+      "¬": 172,
+      "­": 173,
+      "®": 174,
+      "¯": 175,
+      "°": 176,
+      "±": 177,
+      "²": 178,
+      "³": 179,
+      "´": 180,
+      "µ": 181,
+      "¶": 182,
+      "·": 183,
+      "¸": 184,
+      "¹": 185,
+      "º": 186,
+      "»": 187,
+      "¼": 188,
+      "½": 189,
+      "¾": 190,
+      "¿": 191,
+      "À": 192,
+      "Á": 193,
+      "Â": 194,
+      "Ã": 195,
+      "Ä": 196,
+      "Å": 197,
+      "Æ": 198,
+      "Ç": 199,
+      "È": 200,
+      "É": 201,
+      "Ê": 202,
+      "Ë": 203,
+      "Ì": 204,
+      "Í": 205,
+      "Î": 206,
+      "Ï": 207,
+      "Ð": 208,
+      "Ñ": 209,
+      "Ò": 210,
+      "Ó": 211,
+      "Ô": 212,
+      "Õ": 213,
+      "Ö": 214,
+      "×": 215,
+      "Ø": 216,
+      "Ù": 217,
+      "Ú": 218,
+      "Û": 219,
+      "Ü": 220,
+      "Ý": 221,
+      "Þ": 222,
+      "ß": 223,
+      "à": 224,
+      "á": 225,
+      "â": 226,
+      "ã": 227,
+      "ä": 228,
+      "å": 229,
+      "æ": 230,
+      "ç": 231,
+      "è": 232,
+      "é": 233,
+      "ê": 234,
+      "ë": 235,
+      "ì": 236,
+      "í": 237,
+      "î": 238,
+      "ï": 239,
+      "ð": 240,
+      "Ā": 241,
+      "ă": 242,
+      "Ą": 243,
+      "ą": 244,
+      "Ć": 245,
+      "ć": 246,
+      "Ĉ": 247,
+      "ĉ": 248,
+      "Ċ": 249,
+      "ċ": 250,
+      "Č": 251,
+      "č": 252,
+      "Ď": 253,
+      "ď": 254,
+      "Đ": 255,
+      "đ": 256,
+      "Ē": 257,
+      "ē": 258,
+      "Ĕ": 259,
+      "ĕ": 260,
+      "Ė": 261,
+      "ė": 262,
+      "Ę": 263,
+      "ę": 264,
+      "Ě": 265,
+      "ě": 266,
+      "Ĝ": 267,
+      "ĝ": 268,
+      "Ğ": 269,
+      "ğ": 270,
+      "Ġ": 271,
+      "ġ": 272,
+      "Ģ": 273,
+      "ģ": 274,
+      "Ĥ": 275,
+      "ĥ": 276,
+      "Ħ": 277,
+      "ħ": 278,
+      "Ĩ": 279,
+      "ĩ": 280,
+      "Ī": 281,
+      "ī": 282,
+      "Ĭ": 283,
+      "ĭ": 284,
+      "Į": 285,
+      "į": 286,
+      "İ": 287,
+      "ı": 288,
+      "Ĳ": 289,
+      "ĳ": 290,
+      "Ĵ": 291,
+      "ĵ": 292,
+      "Ķ": 293,
+      "ķ": 294,
+      "ĸ": 295,
+      "Ĺ": 296,
+      "ĺ": 297,
+      "Ļ": 298,
+      "ļ": 299,
+      "Ľ": 300,
+      "ľ": 301,
+      "Ŀ": 302,
+      "ŀ": 303,
+      "Ł": 304,
+      "ł": 305,
+      "Ń": 306,
+      "xx": 307,
+      "xxxx": 308,
+      "xxxxxxxx": 309,
+      "xy": 310,
+      "xw": 311,
+      "xxxxxxxxxxxxxxxx": 312,
+      "xxxy": 313,
+      "xxx": 314,
+      "yxxxx": 315,
+      "xxxw": 316,
+      "Ã°": 317,
+      "xxxxx": 318,
+      "xxw": 319,
+      "xxy": 320,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 321,
+      "yy": 322,
+      "wxxxx": 323,
+      "xz": 324,
+      "wy": 325,
+      "ÂĢ": 326,
+      "xv": 327,
+      "ww": 328,
+      "Âģ": 329,
+      "xxxxxy": 330,
+      "yw": 331,
+      "xxxxxw": 332,
+      "ÂĤ": 333,
+      "xxxxy": 334,
+      "Âĥ": 335,
+      "xxxxxxxxxxxx": 336,
+      "Âħ": 337,
+      "zw": 338,
+      "xxxyy": 339,
+      "xyy": 340,
+      "xxxxw": 341,
+      "Âĩ": 342,
+      "xu": 343,
+      "xxxz": 344,
+      "vy": 345,
+      "ÂĦ": 346,
+      "ÂĮ": 347,
+      "zy": 348,
+      "Âį": 349,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 350,
+      "xxxww": 351,
+      "yxxxxxy": 352,
+      "xww": 353,
+      "ÂĨ": 354,
+      "xxxv": 355,
+      "yxxxxxw": 356,
+      "ÂĪ": 357,
+      "yz": 358,
+      "xxxxxxxxxx": 359,
+      "xxv": 360,
+      "ÂĬ": 361,
+      "wv": 362,
+      "zz": 363,
+      "Âĭ": 364,
+      "xxxxxxxxxxxxxxxxxxxx": 365,
+      "yxxxxw": 366,
+      "xt": 367,
+      "xxxxxxxxxxxy": 368,
+      "xyw": 369,
+      "ÂĶ": 370,
+      "wxxxxxy": 371,
+      "ÂĴ": 372,
+      "Âī": 373,
+      "xyxxx": 374,
+      "xxz": 375,
+      "xxxxxxxxxxxw": 376,
+      "Âľ": 377,
+      "Âŀ": 378,
+      "Âļ": 379,
+      "xyz": 380,
+      "yxxxxy": 381,
+      "{{": 382,
+      "Âĸ": 383,
+      "Ã¢": 384,
+      "Â¡": 385,
+      "xwv": 386,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 387,
+      "xwxxx": 388,
+      "xxxxxz": 389,
+      "xxyy": 390,
+      "xwy": 391,
+      "Âı": 392,
+      "ÂĲ": 393,
+      "Âķ": 394,
+      "Âİ": 395,
+      "Ãľ": 396,
+      "Âĳ": 397,
+      "xxxxxxxxxxw": 398,
+      "wxxxxy": 399,
+      "vv": 400,
+      "Ã¤": 401,
+      "Âĵ": 402,
+      "uz": 403,
+      "ÂĽ": 404,
+      "Âĺ": 405,
+      "xxxyxy": 406,
+      "xwxy": 407,
+      "xs": 408,
+      "wxy": 409,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 410,
+      "uy": 411,
+      "ÂĻ": 412,
+      "pxxxxx": 413,
+      "vz": 414,
+      "Ã¡": 415,
+      "ÃĴ": 416,
+      "{|": 417,
+      "xxxyz": 418,
+      "ÂŁ": 419,
+      "Ã¥": 420,
+      "Ã¦": 421,
+      "xxxxxxxxxxx": 422,
+      "Â¥": 423,
+      "ÂĿ": 424,
+      "vx": 425,
+      "wz": 426,
+      "xwx": 427,
+      "Ã°y": 428,
+      "ÂĹ": 429,
+      "wxxxxxw": 430,
+      "vu": 431,
+      "xxxwxy": 432,
+      "xxxxxxxxxxy": 433,
+      "Âª": 434,
+      "Â´": 435,
+      "ÃĿ": 436,
+      "Â£": 437,
+      "Âł": 438,
+      "Ã°w": 439,
+      "Ã¨": 440,
+      "Ã§": 441,
+      "xxwy": 442,
+      "wxw": 443,
+      "wxx": 444,
+      "xxxwv": 445,
+      "Ã£": 446,
+      "mxxxxx": 447,
+      "Ã©": 448,
+      "xxxxxxxxxy": 449,
+      "xyxxy": 450,
+      "yxx": 451,
+      "xyx": 452,
+      "xxxxyy": 453,
+      "Â¤": 454,
+      "xzy": 455,
+      "Â¢": 456,
+      "{}": 457,
+      "Ã°u": 458,
+      "xxxxxxxxxxxxxxxxxxxxxxxx": 459,
+      "Ãł": 460,
+      "xxyxxxx": 461,
+      "Ãŀ": 462,
+      "ÃŁ": 463,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxx": 464,
+      "wxxw": 465,
+      "Ãª": 466,
+      "Ã°v": 467,
+      "tx": 468,
+      "xxxyxxxx": 469,
+      "ux": 470,
+      "|{": 471,
+      "xxxxxxxxxw": 472,
+      "xyxz": 473,
+      "||": 474,
+      "Ã°z": 475,
+      "xyxy": 476,
+      "xxxwxxxx": 477,
+      "wxxy": 478,
+      "zxxxx": 479,
+      "xxxu": 480,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 481,
+      "Â¦": 482,
+      "xwxxw": 483,
+      "|}": 484,
+      "Â§": 485,
+      "Ã¬": 486,
+      "Ãħ": 487,
+      "xxxxxxxxxxxxxxxxxy": 488,
+      "xxxxxxxxxxxxxxxxxxxxxx": 489,
+      "Ã«": 490,
+      "wxxxxw": 491,
+      "Â®": 492,
+      "xwxw": 493,
+      "vw": 494,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 495,
+      "xxxwy": 496,
+      "Â¨": 497,
+      "xxyxy": 498,
+      "xxxxxxxxx": 499,
+      "xvu": 500,
+      "Ã°t": 501,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 502,
+      "ÃĽ": 503,
+      "xxxyw": 504,
+      "yyy": 505,
+      "ty": 506,
+      "nxxxxx": 507,
+      "xxxzz": 508,
+      "xwxz": 509,
+      "xr": 510,
+      "xxxyxw": 511,
+      "xxxxxyxxxxxy": 512,
+      "Ã¥Ã°": 513,
+      "xxxwxw": 514,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 515,
+      "xxxxxwxxxxxy": 516,
+      "Ã¨Ã°": 517,
+      "xyxw": 518,
+      "yxxxxyy": 519,
+      "xxwxxxx": 520,
+      "ywx": 521,
+      "xxxxxxxxxxxxxxx": 522,
+      "xxxyx": 523,
+      "Ãļ": 524,
+      "xxyw": 525,
+      "ÃŃ": 526,
+      "xxxxxv": 527,
+      "xxxxyz": 528,
+      "wxxxxyy": 529,
+      "vt": 530,
+      "xxxxxxxxxxxxxxxxxw": 531,
+      "yxxxxww": 532,
+      "Ã¢Ã°": 533,
+      "Ãĺ": 534,
+      "ÃĻ": 535,
+      "oxxxxx": 536,
+      "yyw": 537,
+      "xvw": 538,
+      "vxw": 539,
+      "Ãĥ": 540,
+      "xxu": 541,
+      "xyxxw": 542,
+      "}|": 543,
+      "xxxxxwxxxx": 544,
+      "ÃĿÃ°": 545,
+      "{~": 546,
+      "Â©": 547,
+      "xxxwx": 548,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 549,
+      "Ã¦Ã°": 550,
+      "Ã§Ã°": 551,
+      "xyxyy": 552,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 553,
+      "ÂŃ": 554,
+      "xwxyy": 555,
+      "xvx": 556,
+      "xvy": 557,
+      "Ã©Ã°": 558,
+      "uu": 559,
+      "|~": 560,
+      "xzw": 561,
+      "xzz": 562,
+      "wyxxxy": 563,
+      "xvv": 564,
+      "Â¯": 565,
+      "ÃĹ": 566,
+      "wyxw": 567,
+      "xxww": 568,
+      "ÃŁÃ°": 569,
+      "xyxx": 570,
+      "xxxxwv": 571,
+      "Ã¤Ã°": 572,
+      "tz": 573,
+      "Ã£Ã°": 574,
+      "us": 575,
+      "Â«": 576,
+      "xxxxwxxxx": 577,
+      "ÃľÃ°": 578,
+      "xxxwz": 579,
+      "xxwxy": 580,
+      "wyx": 581,
+      "Â¬": 582,
+      "yyx": 583,
+      "xxxvv": 584,
+      "|ġ": 585,
+      "xxxxz": 586,
+      "ÃªÃ°": 587,
+      "Ã¬Ã°": 588,
+      "}{": 589,
+      "ÃĶ": 590,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 591,
+      "yxxxy": 592,
+      "xxxxyxxxx": 593,
+      "xxxxwy": 594,
+      "ÃŀÃ°": 595,
+      "tw": 596,
+      "xq": 597,
+      "xxyxxxxxy": 598,
+      "Â°": 599,
+      "xxyxxxxxw": 600,
+      "xxxxxxy": 601,
+      "xxxxxpxxxxx": 602,
+      "xxwz": 603,
+      "xxwxxw": 604,
+      "ÃłÃ°": 605,
+      "Ã«Ã°": 606,
+      "}}": 607,
+      "xxxyyy": 608,
+      "xxxxxwxxxxxw": 609,
+      "xxxzy": 610,
+      "Ã¡Ã°": 611,
+      "tr": 612,
+      "ut": 613,
+      "uxw": 614,
+      "yxw": 615,
+      "Â²": 616,
+      "Ãĵ": 617,
+      "xxxxxp": 618,
+      "vxy": 619,
+      "xxxxww": 620,
+      "xxxyxxxxxy": 621,
+      "xxwxw": 622,
+      "xxyz": 623,
+      "uw": 624,
+      "Â±": 625,
+      "Âµ": 626,
+      "xxxxxxxxxxxxxxxxy": 627,
+      "xzx": 628,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 629,
+      "ÃĲ": 630,
+      "Ãĳ": 631,
+      "yxxxxyxxxx": 632,
+      "xxyx": 633,
+      "xxxxxzxxxxx": 634,
+      "Â½": 635,
+      "Ãķ": 636,
+      "yxxxxz": 637,
+      "Ãĸ": 638,
+      "xxxwxxxxxy": 639,
+      "xxwxxxxxy": 640,
+      "xxxxxxxxxxxxxx": 641,
+      "zxw": 642,
+      "~}": 643,
+      "www": 644,
+      "ywxw": 645,
+      "uv": 646,
+      "}~": 647,
+      "yxxxxwxxxx": 648,
+      "xxxwwxxxx": 649,
+      "xxxwwy": 650,
+      "Ã¤ÃĿÃ°": 651,
+      "zxxxy": 652,
+      "xxxxxxxxxxxxy": 653,
+      "xxxxxxxxxxxxxxxxxxxxx": 654,
+      "yxxxxv": 655,
+      "wyxy": 656,
+      "wwx": 657,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 658,
+      "yxxxxxyxxxxxy": 659,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 660,
+      "}ġ": 661,
+      "Â¶": 662,
+      "Â¼": 663,
+      "xxxt": 664,
+      "xxxwyy": 665,
+      "xxxxxxxxxxxxxxxxxxxxxxxy": 666,
+      "ÃŃÃ°": 667,
+      "~{": 668,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 669,
+      "ÃĮ": 670,
+      "Ãı": 671,
+      "ywxy": 672,
+      "wyy": 673,
+      "zv": 674,
+      "zxy": 675,
+      "{ġ": 676,
+      "Ã®": 677,
+      "xxxxxxxxxxxxxxxxw": 678,
+      "xxxxxl": 679,
+      "xxyxxy": 680,
+      "xxxxxt": 681,
+      "wyxx": 682,
+      "xxxyyl": 683,
+      "Â³": 684,
+      "Ãī": 685,
+      "ÃĬ": 686,
+      "zwxy": 687,
+      "xut": 688,
+      "ÃĿÃ¢Ã°": 689,
+      "ÃĽÃ°": 690,
+      "zyy": 691,
+      "xxxxxxw": 692,
+      "xyxyz": 693,
+      "xxxyxxxxxw": 694,
+      "xxxs": 695,
+      "xxxxxn": 696,
+      "vyx": 697,
+      "wvx": 698,
+      "}ÂĢ": 699,
+      "Â¸": 700,
+      "Âº": 701,
+      "xxvy": 702,
+      "yxxxxxxy": 703,
+      "yxxxxwy": 704,
+      "xvt": 705,
+      "zwx": 706,
+      "yxxxxxwxxxxxy": 707,
+      "ÃĺÃ¥Ã°": 708,
+      "sz": 709,
+      "yxy": 710,
+      "Ãĭ": 711,
+      "xyxww": 712,
+      "xwxxy": 713,
+      "xxwx": 714,
+      "wwxw": 715,
+      "wu": 716,
+      "wxxv": 717,
+      "Â·": 718,
+      "ġ{": 719,
+      "wyxz": 720,
+      "Ã¡ÃŁÃ°": 721,
+      "vs": 722,
+      "vxz": 723,
+      "Ãį": 724,
+      "Ãİ": 725,
+      "xxxxv": 726,
+      "xwxww": 727,
+      "xxxxxxxxxxxxxxxxx": 728,
+      "xxyxyy": 729,
+      "xyyz": 730,
+      "uzx": 731,
+      "wxxxy": 732,
+      "|ÂĢ": 733,
+      "ÃĢ": 734,
+      "ÃĨ": 735,
+      "xxxwxxxxxw": 736,
+      "yyxxy": 737,
+      "xxxyyz": 738,
+      "sy": 739,
+      "tt": 740,
+      "ur": 741,
+      "Â»": 742,
+      "Ãĩ": 743,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 744,
+      "uxy": 745,
+      "vxx": 746,
+      "yxxx": 747,
+      "yxxw": 748,
+      "~~": 749,
+      "ÃĪ": 750,
+      "xwwy": 751,
+      "xxxwu": 752,
+      "xxxxxoxxxxx": 753,
+      "yyz": 754,
+      "xus": 755,
+      "xuy": 756,
+      "wxxxxyyxxxxxw": 757,
+      "Ã£ÃŀÃ°": 758,
+      "ÃĦ": 759,
+      "ġÂģ": 760,
+      "xxxxyw": 761,
+      "xxxwxz": 762,
+      "xxxxxnxxxxx": 763,
+      "pxxxxxt": 764,
+      "mxxxxxp": 765,
+      "yv": 766,
+      "ĀÂģ": 767,
+      "xxxxzz": 768,
+      "zwxw": 769,
+      "ÃłÃłÃ°": 770,
+      "{ÂĢ": 771,
+      "~|": 772,
+      "~ÂĢ": 773,
+      "ĀÂĨ": 774,
+      "xxxyyw": 775,
+      "yyxxx": 776,
+      "yyxxw": 777,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 778,
+      "ÃĴÃ¨Ã°": 779,
+      "qx": 780,
+      "~ġ": 781,
+      "Â¹": 782,
+      "xxzy": 783,
+      "xxxyv": 784,
+      "xxxyyxxxx": 785,
+      "wwxy": 786,
+      "wwxxx": 787,
+      "xuu": 788,
+      "xxxvw": 789,
+      "yxxxxwwxxxxxy": 790,
+      "ÃĽÃ£Ã°": 791,
+      "ts": 792,
+      "xxs": 793,
+      "xxxxxxxxy": 794,
+      "xwu": 795,
+      "yxxxxyxxxxxy": 796,
+      "wyz": 797,
+      "Ã®Ã°": 798,
+      "zyw": 799,
+      "Â¿": 800,
+      "ġ|": 801,
+      "ġ~": 802,
+      "xxzw": 803,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxx": 804,
+      "xxxyxz": 805,
+      "xxxxxyy": 806,
+      "xxxxxyxxxxxw": 807,
+      "xxxxxxxxxxxxw": 808,
+      "xxxxxxxxxxxxxxxxxxxxxxxw": 809,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 810,
+      "ÃŀÃ¡Ã°": 811,
+      "xp": 812,
+      "yxxz": 813,
+      "xyv": 814,
+      "xxyxw": 815,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 816,
+      "xvz": 817,
+      "xxxwwz": 818,
+      "xxxxxxxxxxxxxxxxxxxxxxx": 819,
+      "Ã¥ÃľÃ°": 820,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 821,
+      "rx": 822,
+      "txxxxx": 823,
+      "~Âģ": 824,
+      "Ãģ": 825,
+      "xxwxx": 826,
+      "xzv": 827,
+      "wwv": 828,
+      "xux": 829,
+      "ixxxxx": 830,
+      "mxyxxx": 831,
+      "wwy": 832,
+      "zx": 833,
+      "ĀÂĢ": 834,
+      "xyxxxw": 835,
+      "xwz": 836,
+      "xuw": 837,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 838,
+      "xxxvu": 839,
+      "pxxxxxmxxxxxp": 840,
+      "ÃĶÃ§Ã°": 841,
+      "sp": 842,
+      "yww": 843,
+      "yxxv": 844,
+      "zxx": 845,
+      "|Âģ": 846,
+      "xxxxvu": 847,
+      "xxxywy": 848,
+      "xxwxxy": 849,
+      "wxxxxz": 850,
+      "wxxxxxxy": 851,
+      "ÂĢÂģ": 852,
+      "wxxxxxyxxxxxw": 853,
+      "Ã¦ÃľÃ°": 854,
+      "ÃĻÃ¤Ã°": 855,
+      "rz": 856,
+      "sx": 857,
+      "wvy": 858,
+      "yxxxw": 859,
+      "yxxy": 860,
+      "{Âģ": 861,
+      "{Âĩ": 862,
+      "Â¾": 863,
+      "xxxxyxxxxxy": 864,
+      "xxxxxxxxxxxxx": 865,
+      "yyxy": 866,
+      "xuv": 867,
+      "xxxxxxxxxxxwxxxxxw": 868,
+      "xxxxxpxxxxxn": 869,
+      "so": 870,
+      "wxxxw": 871,
+      "xl": 872,
+      "Āġ": 873,
+      "ĀÂĥ": 874,
+      "ĀÂĦ": 875,
+      "xwxwv": 876,
+      "xxxyww": 877,
+      "xxwv": 878,
+      "xxyyy": 879,
+      "ywxz": 880,
+      "xxxxxxxxxxxxxxxw": 881,
+      "xyyx": 882,
+      "xxxxxxxxxxxwxxxx": 883,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxy": 884,
+      "uxz": 885,
+      "vtx": 886,
+      "wxxx": 887,
+      "Ā~": 888,
+      "ĀÂĪ": 889,
+      "ġġ": 890,
+      "xxxxxxxxw": 891,
+      "xxxxxxxxxxyy": 892,
+      "xwxxxz": 893,
+      "xxxxxxxxxxxxxxxxxxx": 894,
+      "yxxxxyxxxxxw": 895,
+      "xxwxyy": 896,
+      "xxyxz": 897,
+      "xvs": 898,
+      "ywxxw": 899,
+      "xxxxyv": 900,
+      "xxxxwz": 901,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 902,
+      "xxxxxxxxxxxyxxxxxy": 903,
+      "ÃļÃ°": 904,
+      "qz": 905,
+      "wx": 906,
+      "Ā}": 907,
+      "xwyy": 908,
+      "ywv": 909,
+      "xxxxwwxxxxxy": 910,
+      "xwwz": 911,
+      "yzx": 912,
+      "yxxxxwwxxxx": 913,
+      "yxxxxwwxxxxy": 914,
+      "xtr": 915,
+      "xywxy": 916,
+      "nxxxxxpxxxxxt": 917,
+      "kxxxxx": 918,
+      "qy": 919,
+      "tp": 920,
+      "tq": 921,
+      "tu": 922,
+      "txy": 923,
+      "vxv": 924,
+      "wxz": 925,
+      "Ã¯": 926,
+      "xxxxxxxxxxxxxxxxxxw": 927,
+      "xxxxxxxxxxxxxxxxxxy": 928,
+      "yyxz": 929,
+      "wyxxxw": 930,
+      "ÂĢ|": 931,
+      "ÂĢ}": 932,
+      "wwxx": 933,
+      "ywxx": 934,
+      "ywxxy": 935,
+      "vyxy": 936,
+      "xxxxxxxxxxyxxxx": 937,
+      "xxxxxxxxxxxyxxxx": 938,
+      "xxxxxxxxxxxwxxxxxy": 939,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 940,
+      "xxxxxxxxxxxxxxxxxxxxxxxxx": 941,
+      "ixxxww": 942,
+      "ss": 943,
+      "wxxz": 944,
+      "yzw": 945,
+      "}ÂĤ": 946,
+      "xwt": 947,
+      "xxxxxu": 948,
+      "xxwwy": 949,
+      "xxyxx": 950,
+      "ÂĢ{": 951,
+      "xvxy": 952,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 953,
+      "xts": 954,
+      "yxxxxyxy": 955,
+      "ÃĴy": 956,
+      "to": 957,
+      "wxv": 958,
+      "yxxyy": 959,
+      "zvx": 960,
+      "Ā|": 961,
+      "ĀÂĤ": 962,
+      "ġÂĤ": 963,
+      "xxyxxxxw": 964,
+      "xwxxxxxy": 965,
+      "xwxxv": 966,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxx": 967,
+      "xxyyz": 968,
+      "yyxxxw": 969,
+      "zwxxw": 970,
+      "xxxyyp": 971,
+      "xxxxwwxxxx": 972,
+      "Ã¢ÃŀÃ°": 973,
+      "ÃĸÃ¦Ã°": 974,
+      "lxxxxx": 975,
+      "pz": 976,
+      "rw": 977,
+      "ry": 978,
+      "sw": 979,
+      "yx": 980,
+      "ġ}": 981,
+      "xxxxxxxy": 982,
+      "xxxxzy": 983,
+      "xxxxyxxxxxw": 984,
+      "xxxxvv": 985,
+      "xyyw": 986,
+      "xxwyy": 987,
+      "wyxxy": 988,
+      "ÂĢġ": 989,
+      "xxxxxyxxxxy": 990,
+      "xxxxyxy": 991,
+      "xxxxxxxxxxxxxxxy": 992,
+      "xuz": 993,
+      "zyxxy": 994,
+      "xtq": 995,
+      "xwxyx": 996,
+      "Ã¦ÃĽÃ°": 997,
+      "Ã°yx": 998,
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxw": 999,
+      "ÃļÃ¤Ã°": 1000,
+      "kxxxyy": 1001,
+      "kxxxww": 1002,
+      "sr": 1003,
+      "uxx": 1004,
+      "}Âģ": 1005,
+      "ÃĤ": 1006,
+      "ġÂĥ": 1007,
+      "ġÂĦ": 1008,
+      "xxxxu": 1009,
+      "xxxxxxx": 1010,
+      "xyyy": 1011,
+      "xxwxz": 1012,
+      "xxwxxxxxw": 1013,
+      "xxyxyz": 1014,
+      "xxxxxwy": 1015,
+      "xxxxyyxxxxxw": 1016,
+      "vyxw": 1017,
+      "xtw": 1018,
+      "xywx": 1019,
+      "vzx": 1020,
+      "mxxxxxs": 1021,
+      "xyxzz": 1022,
+      "txx": 1023
+    },
+    "merges": [
+      [
+        "x",
+        "x"
+      ],
+      [
+        "xx",
+        "xx"
+      ],
+      [
+        "xxxx",
+        "xxxx"
+      ],
+      [
+        "x",
+        "y"
+      ],
+      [
+        "x",
+        "w"
+      ],
+      [
+        "xxxxxxxx",
+        "xxxxxxxx"
+      ],
+      [
+        "xx",
+        "xy"
+      ],
+      [
+        "xx",
+        "x"
+      ],
+      [
+        "y",
+        "xxxx"
+      ],
+      [
+        "xx",
+        "xw"
+      ],
+      [
+        "Ã",
+        "°"
+      ],
+      [
+        "xxxx",
+        "x"
+      ],
+      [
+        "xx",
+        "w"
+      ],
+      [
+        "xx",
+        "y"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxxxxxxx"
+      ],
+      [
+        "y",
+        "y"
+      ],
+      [
+        "w",
+        "xxxx"
+      ],
+      [
+        "x",
+        "z"
+      ],
+      [
+        "w",
+        "y"
+      ],
+      [
+        "Â",
+        "Ģ"
+      ],
+      [
+        "x",
+        "v"
+      ],
+      [
+        "w",
+        "w"
+      ],
+      [
+        "Â",
+        "ģ"
+      ],
+      [
+        "xxxx",
+        "xy"
+      ],
+      [
+        "y",
+        "w"
+      ],
+      [
+        "xxxx",
+        "xw"
+      ],
+      [
+        "Â",
+        "Ĥ"
+      ],
+      [
+        "xxxx",
+        "y"
+      ],
+      [
+        "Â",
+        "ĥ"
+      ],
+      [
+        "xxxxxxxx",
+        "xxxx"
+      ],
+      [
+        "Â",
+        "ħ"
+      ],
+      [
+        "z",
+        "w"
+      ],
+      [
+        "xxxy",
+        "y"
+      ],
+      [
+        "xy",
+        "y"
+      ],
+      [
+        "xxxx",
+        "w"
+      ],
+      [
+        "Â",
+        "ĩ"
+      ],
+      [
+        "x",
+        "u"
+      ],
+      [
+        "xxx",
+        "z"
+      ],
+      [
+        "v",
+        "y"
+      ],
+      [
+        "Â",
+        "Ħ"
+      ],
+      [
+        "Â",
+        "Į"
+      ],
+      [
+        "z",
+        "y"
+      ],
+      [
+        "Â",
+        "į"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxxxxxxx"
+      ],
+      [
+        "xxxw",
+        "w"
+      ],
+      [
+        "yxxxx",
+        "xy"
+      ],
+      [
+        "xw",
+        "w"
+      ],
+      [
+        "Â",
+        "Ĩ"
+      ],
+      [
+        "xxx",
+        "v"
+      ],
+      [
+        "yxxxx",
+        "xw"
+      ],
+      [
+        "Â",
+        "Ī"
+      ],
+      [
+        "y",
+        "z"
+      ],
+      [
+        "xxxxxxxx",
+        "xx"
+      ],
+      [
+        "xx",
+        "v"
+      ],
+      [
+        "Â",
+        "Ĭ"
+      ],
+      [
+        "w",
+        "v"
+      ],
+      [
+        "z",
+        "z"
+      ],
+      [
+        "Â",
+        "ĭ"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxxx"
+      ],
+      [
+        "yxxxx",
+        "w"
+      ],
+      [
+        "x",
+        "t"
+      ],
+      [
+        "xxxxxxxx",
+        "xxxy"
+      ],
+      [
+        "xy",
+        "w"
+      ],
+      [
+        "Â",
+        "Ķ"
+      ],
+      [
+        "wxxxx",
+        "xy"
+      ],
+      [
+        "Â",
+        "Ĵ"
+      ],
+      [
+        "Â",
+        "ī"
+      ],
+      [
+        "xy",
+        "xxx"
+      ],
+      [
+        "xx",
+        "z"
+      ],
+      [
+        "xxxxxxxx",
+        "xxxw"
+      ],
+      [
+        "Â",
+        "ľ"
+      ],
+      [
+        "Â",
+        "ŀ"
+      ],
+      [
+        "Â",
+        "ļ"
+      ],
+      [
+        "xy",
+        "z"
+      ],
+      [
+        "yxxxx",
+        "y"
+      ],
+      [
+        "{",
+        "{"
+      ],
+      [
+        "Â",
+        "ĸ"
+      ],
+      [
+        "Ã",
+        "¢"
+      ],
+      [
+        "Â",
+        "¡"
+      ],
+      [
+        "xw",
+        "v"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxx"
+      ],
+      [
+        "xw",
+        "xxx"
+      ],
+      [
+        "xxxxx",
+        "z"
+      ],
+      [
+        "xxy",
+        "y"
+      ],
+      [
+        "xw",
+        "y"
+      ],
+      [
+        "Â",
+        "ı"
+      ],
+      [
+        "Â",
+        "Ĳ"
+      ],
+      [
+        "Â",
+        "ķ"
+      ],
+      [
+        "Â",
+        "İ"
+      ],
+      [
+        "Ã",
+        "ľ"
+      ],
+      [
+        "Â",
+        "ĳ"
+      ],
+      [
+        "xxxxxxxx",
+        "xxw"
+      ],
+      [
+        "wxxxx",
+        "y"
+      ],
+      [
+        "v",
+        "v"
+      ],
+      [
+        "Ã",
+        "¤"
+      ],
+      [
+        "Â",
+        "ĵ"
+      ],
+      [
+        "u",
+        "z"
+      ],
+      [
+        "Â",
+        "Ľ"
+      ],
+      [
+        "Â",
+        "ĺ"
+      ],
+      [
+        "xxxy",
+        "xy"
+      ],
+      [
+        "xw",
+        "xy"
+      ],
+      [
+        "x",
+        "s"
+      ],
+      [
+        "w",
+        "xy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxxx"
+      ],
+      [
+        "u",
+        "y"
+      ],
+      [
+        "Â",
+        "Ļ"
+      ],
+      [
+        "p",
+        "xxxxx"
+      ],
+      [
+        "v",
+        "z"
+      ],
+      [
+        "Ã",
+        "¡"
+      ],
+      [
+        "Ã",
+        "Ĵ"
+      ],
+      [
+        "{",
+        "|"
+      ],
+      [
+        "xxxy",
+        "z"
+      ],
+      [
+        "Â",
+        "Ł"
+      ],
+      [
+        "Ã",
+        "¥"
+      ],
+      [
+        "Ã",
+        "¦"
+      ],
+      [
+        "xxxxxxxx",
+        "xxx"
+      ],
+      [
+        "Â",
+        "¥"
+      ],
+      [
+        "Â",
+        "Ŀ"
+      ],
+      [
+        "v",
+        "x"
+      ],
+      [
+        "w",
+        "z"
+      ],
+      [
+        "xw",
+        "x"
+      ],
+      [
+        "Ã°",
+        "y"
+      ],
+      [
+        "Â",
+        "Ĺ"
+      ],
+      [
+        "wxxxx",
+        "xw"
+      ],
+      [
+        "v",
+        "u"
+      ],
+      [
+        "xxxw",
+        "xy"
+      ],
+      [
+        "xxxxxxxx",
+        "xxy"
+      ],
+      [
+        "Â",
+        "ª"
+      ],
+      [
+        "Â",
+        "´"
+      ],
+      [
+        "Ã",
+        "Ŀ"
+      ],
+      [
+        "Â",
+        "£"
+      ],
+      [
+        "Â",
+        "ł"
+      ],
+      [
+        "Ã°",
+        "w"
+      ],
+      [
+        "Ã",
+        "¨"
+      ],
+      [
+        "Ã",
+        "§"
+      ],
+      [
+        "xxw",
+        "y"
+      ],
+      [
+        "w",
+        "xw"
+      ],
+      [
+        "w",
+        "xx"
+      ],
+      [
+        "xxxw",
+        "v"
+      ],
+      [
+        "Ã",
+        "£"
+      ],
+      [
+        "m",
+        "xxxxx"
+      ],
+      [
+        "Ã",
+        "©"
+      ],
+      [
+        "xxxxxxxx",
+        "xy"
+      ],
+      [
+        "xy",
+        "xxy"
+      ],
+      [
+        "y",
+        "xx"
+      ],
+      [
+        "xy",
+        "x"
+      ],
+      [
+        "xxxx",
+        "yy"
+      ],
+      [
+        "Â",
+        "¤"
+      ],
+      [
+        "xz",
+        "y"
+      ],
+      [
+        "Â",
+        "¢"
+      ],
+      [
+        "{",
+        "}"
+      ],
+      [
+        "Ã°",
+        "u"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxxxxxxx"
+      ],
+      [
+        "Ã",
+        "ł"
+      ],
+      [
+        "xx",
+        "yxxxx"
+      ],
+      [
+        "Ã",
+        "ŀ"
+      ],
+      [
+        "Ã",
+        "Ł"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxxx"
+      ],
+      [
+        "w",
+        "xxw"
+      ],
+      [
+        "Ã",
+        "ª"
+      ],
+      [
+        "Ã°",
+        "v"
+      ],
+      [
+        "t",
+        "x"
+      ],
+      [
+        "xxxy",
+        "xxxx"
+      ],
+      [
+        "u",
+        "x"
+      ],
+      [
+        "|",
+        "{"
+      ],
+      [
+        "xxxxxxxx",
+        "xw"
+      ],
+      [
+        "xy",
+        "xz"
+      ],
+      [
+        "|",
+        "|"
+      ],
+      [
+        "Ã°",
+        "z"
+      ],
+      [
+        "xy",
+        "xy"
+      ],
+      [
+        "xxxw",
+        "xxxx"
+      ],
+      [
+        "w",
+        "xxy"
+      ],
+      [
+        "z",
+        "xxxx"
+      ],
+      [
+        "xxx",
+        "u"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxx"
+      ],
+      [
+        "Â",
+        "¦"
+      ],
+      [
+        "xw",
+        "xxw"
+      ],
+      [
+        "|",
+        "}"
+      ],
+      [
+        "Â",
+        "§"
+      ],
+      [
+        "Ã",
+        "¬"
+      ],
+      [
+        "Ã",
+        "ħ"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxx",
+        "xx"
+      ],
+      [
+        "Ã",
+        "«"
+      ],
+      [
+        "wxxxx",
+        "w"
+      ],
+      [
+        "Â",
+        "®"
+      ],
+      [
+        "xw",
+        "xw"
+      ],
+      [
+        "v",
+        "w"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xx"
+      ],
+      [
+        "xxxw",
+        "y"
+      ],
+      [
+        "Â",
+        "¨"
+      ],
+      [
+        "xxy",
+        "xy"
+      ],
+      [
+        "xxxxxxxx",
+        "x"
+      ],
+      [
+        "xv",
+        "u"
+      ],
+      [
+        "Ã°",
+        "t"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xx"
+      ],
+      [
+        "Ã",
+        "Ľ"
+      ],
+      [
+        "xxxy",
+        "w"
+      ],
+      [
+        "yy",
+        "y"
+      ],
+      [
+        "t",
+        "y"
+      ],
+      [
+        "n",
+        "xxxxx"
+      ],
+      [
+        "xxxz",
+        "z"
+      ],
+      [
+        "xw",
+        "xz"
+      ],
+      [
+        "x",
+        "r"
+      ],
+      [
+        "xxxy",
+        "xw"
+      ],
+      [
+        "xxxxxy",
+        "xxxxxy"
+      ],
+      [
+        "Ã¥",
+        "Ã°"
+      ],
+      [
+        "xxxw",
+        "xw"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxx"
+      ],
+      [
+        "xxxxxw",
+        "xxxxxy"
+      ],
+      [
+        "Ã¨",
+        "Ã°"
+      ],
+      [
+        "xy",
+        "xw"
+      ],
+      [
+        "yxxxx",
+        "yy"
+      ],
+      [
+        "xxw",
+        "xxxx"
+      ],
+      [
+        "yw",
+        "x"
+      ],
+      [
+        "xxxxxxxxxxxx",
+        "xxx"
+      ],
+      [
+        "xxxy",
+        "x"
+      ],
+      [
+        "Ã",
+        "ļ"
+      ],
+      [
+        "xxy",
+        "w"
+      ],
+      [
+        "Ã",
+        "Ń"
+      ],
+      [
+        "xxxxx",
+        "v"
+      ],
+      [
+        "xxxxy",
+        "z"
+      ],
+      [
+        "wxxxx",
+        "yy"
+      ],
+      [
+        "v",
+        "t"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xw"
+      ],
+      [
+        "yxxxx",
+        "ww"
+      ],
+      [
+        "Ã¢",
+        "Ã°"
+      ],
+      [
+        "Ã",
+        "ĺ"
+      ],
+      [
+        "Ã",
+        "Ļ"
+      ],
+      [
+        "o",
+        "xxxxx"
+      ],
+      [
+        "yy",
+        "w"
+      ],
+      [
+        "xv",
+        "w"
+      ],
+      [
+        "v",
+        "xw"
+      ],
+      [
+        "Ã",
+        "ĥ"
+      ],
+      [
+        "xx",
+        "u"
+      ],
+      [
+        "xy",
+        "xxw"
+      ],
+      [
+        "}",
+        "|"
+      ],
+      [
+        "xxxxxw",
+        "xxxx"
+      ],
+      [
+        "ÃĿ",
+        "Ã°"
+      ],
+      [
+        "{",
+        "~"
+      ],
+      [
+        "Â",
+        "©"
+      ],
+      [
+        "xxxw",
+        "x"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxx"
+      ],
+      [
+        "Ã¦",
+        "Ã°"
+      ],
+      [
+        "Ã§",
+        "Ã°"
+      ],
+      [
+        "xy",
+        "xyy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xx"
+      ],
+      [
+        "Â",
+        "Ń"
+      ],
+      [
+        "xw",
+        "xyy"
+      ],
+      [
+        "xv",
+        "x"
+      ],
+      [
+        "xv",
+        "y"
+      ],
+      [
+        "Ã©",
+        "Ã°"
+      ],
+      [
+        "u",
+        "u"
+      ],
+      [
+        "|",
+        "~"
+      ],
+      [
+        "xz",
+        "w"
+      ],
+      [
+        "xz",
+        "z"
+      ],
+      [
+        "wy",
+        "xxxy"
+      ],
+      [
+        "xv",
+        "v"
+      ],
+      [
+        "Â",
+        "¯"
+      ],
+      [
+        "Ã",
+        "Ĺ"
+      ],
+      [
+        "wy",
+        "xw"
+      ],
+      [
+        "xxw",
+        "w"
+      ],
+      [
+        "ÃŁ",
+        "Ã°"
+      ],
+      [
+        "xy",
+        "xx"
+      ],
+      [
+        "xxxxw",
+        "v"
+      ],
+      [
+        "Ã¤",
+        "Ã°"
+      ],
+      [
+        "t",
+        "z"
+      ],
+      [
+        "Ã£",
+        "Ã°"
+      ],
+      [
+        "u",
+        "s"
+      ],
+      [
+        "Â",
+        "«"
+      ],
+      [
+        "xxxx",
+        "wxxxx"
+      ],
+      [
+        "Ãľ",
+        "Ã°"
+      ],
+      [
+        "xxxw",
+        "z"
+      ],
+      [
+        "xxw",
+        "xy"
+      ],
+      [
+        "wy",
+        "x"
+      ],
+      [
+        "Â",
+        "¬"
+      ],
+      [
+        "yy",
+        "x"
+      ],
+      [
+        "xxxv",
+        "v"
+      ],
+      [
+        "|",
+        "ġ"
+      ],
+      [
+        "xxxx",
+        "z"
+      ],
+      [
+        "Ãª",
+        "Ã°"
+      ],
+      [
+        "Ã¬",
+        "Ã°"
+      ],
+      [
+        "}",
+        "{"
+      ],
+      [
+        "Ã",
+        "Ķ"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxx"
+      ],
+      [
+        "y",
+        "xxxy"
+      ],
+      [
+        "xxxx",
+        "yxxxx"
+      ],
+      [
+        "xxxx",
+        "wy"
+      ],
+      [
+        "Ãŀ",
+        "Ã°"
+      ],
+      [
+        "t",
+        "w"
+      ],
+      [
+        "x",
+        "q"
+      ],
+      [
+        "xx",
+        "yxxxxxy"
+      ],
+      [
+        "Â",
+        "°"
+      ],
+      [
+        "xx",
+        "yxxxxxw"
+      ],
+      [
+        "xxxx",
+        "xxy"
+      ],
+      [
+        "xxxxx",
+        "pxxxxx"
+      ],
+      [
+        "xxw",
+        "z"
+      ],
+      [
+        "xxw",
+        "xxw"
+      ],
+      [
+        "Ãł",
+        "Ã°"
+      ],
+      [
+        "Ã«",
+        "Ã°"
+      ],
+      [
+        "}",
+        "}"
+      ],
+      [
+        "xxxy",
+        "yy"
+      ],
+      [
+        "xxxxxw",
+        "xxxxxw"
+      ],
+      [
+        "xxxz",
+        "y"
+      ],
+      [
+        "Ã¡",
+        "Ã°"
+      ],
+      [
+        "t",
+        "r"
+      ],
+      [
+        "u",
+        "t"
+      ],
+      [
+        "u",
+        "xw"
+      ],
+      [
+        "y",
+        "xw"
+      ],
+      [
+        "Â",
+        "²"
+      ],
+      [
+        "Ã",
+        "ĵ"
+      ],
+      [
+        "xxxxx",
+        "p"
+      ],
+      [
+        "v",
+        "xy"
+      ],
+      [
+        "xxxx",
+        "ww"
+      ],
+      [
+        "xxxy",
+        "xxxxxy"
+      ],
+      [
+        "xxw",
+        "xw"
+      ],
+      [
+        "xxy",
+        "z"
+      ],
+      [
+        "u",
+        "w"
+      ],
+      [
+        "Â",
+        "±"
+      ],
+      [
+        "Â",
+        "µ"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "y"
+      ],
+      [
+        "xz",
+        "x"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxx"
+      ],
+      [
+        "Ã",
+        "Ĳ"
+      ],
+      [
+        "Ã",
+        "ĳ"
+      ],
+      [
+        "yxxxx",
+        "yxxxx"
+      ],
+      [
+        "xxy",
+        "x"
+      ],
+      [
+        "xxxxxz",
+        "xxxxx"
+      ],
+      [
+        "Â",
+        "½"
+      ],
+      [
+        "Ã",
+        "ķ"
+      ],
+      [
+        "yxxxx",
+        "z"
+      ],
+      [
+        "Ã",
+        "ĸ"
+      ],
+      [
+        "xxxw",
+        "xxxxxy"
+      ],
+      [
+        "xxw",
+        "xxxxxy"
+      ],
+      [
+        "xxxxxxxxxxxx",
+        "xx"
+      ],
+      [
+        "z",
+        "xw"
+      ],
+      [
+        "~",
+        "}"
+      ],
+      [
+        "ww",
+        "w"
+      ],
+      [
+        "yw",
+        "xw"
+      ],
+      [
+        "u",
+        "v"
+      ],
+      [
+        "}",
+        "~"
+      ],
+      [
+        "yxxxx",
+        "wxxxx"
+      ],
+      [
+        "xxxw",
+        "wxxxx"
+      ],
+      [
+        "xxxw",
+        "wy"
+      ],
+      [
+        "Ã¤",
+        "ÃĿÃ°"
+      ],
+      [
+        "z",
+        "xxxy"
+      ],
+      [
+        "xxxxxxxx",
+        "xxxxy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxxxx"
+      ],
+      [
+        "yxxxx",
+        "v"
+      ],
+      [
+        "wy",
+        "xy"
+      ],
+      [
+        "ww",
+        "x"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxxxx"
+      ],
+      [
+        "yxxxxxy",
+        "xxxxxy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xx"
+      ],
+      [
+        "}",
+        "ġ"
+      ],
+      [
+        "Â",
+        "¶"
+      ],
+      [
+        "Â",
+        "¼"
+      ],
+      [
+        "xxx",
+        "t"
+      ],
+      [
+        "xxxw",
+        "yy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxx",
+        "xxxy"
+      ],
+      [
+        "ÃŃ",
+        "Ã°"
+      ],
+      [
+        "~",
+        "{"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxx"
+      ],
+      [
+        "Ã",
+        "Į"
+      ],
+      [
+        "Ã",
+        "ı"
+      ],
+      [
+        "yw",
+        "xy"
+      ],
+      [
+        "w",
+        "yy"
+      ],
+      [
+        "z",
+        "v"
+      ],
+      [
+        "z",
+        "xy"
+      ],
+      [
+        "{",
+        "ġ"
+      ],
+      [
+        "Ã",
+        "®"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "w"
+      ],
+      [
+        "xxxxx",
+        "l"
+      ],
+      [
+        "xxy",
+        "xxy"
+      ],
+      [
+        "xxxxx",
+        "t"
+      ],
+      [
+        "wy",
+        "xx"
+      ],
+      [
+        "xxxyy",
+        "l"
+      ],
+      [
+        "Â",
+        "³"
+      ],
+      [
+        "Ã",
+        "ī"
+      ],
+      [
+        "Ã",
+        "Ĭ"
+      ],
+      [
+        "zw",
+        "xy"
+      ],
+      [
+        "xu",
+        "t"
+      ],
+      [
+        "ÃĿ",
+        "Ã¢Ã°"
+      ],
+      [
+        "ÃĽ",
+        "Ã°"
+      ],
+      [
+        "z",
+        "yy"
+      ],
+      [
+        "xxxx",
+        "xxw"
+      ],
+      [
+        "xy",
+        "xyz"
+      ],
+      [
+        "xxxy",
+        "xxxxxw"
+      ],
+      [
+        "xxx",
+        "s"
+      ],
+      [
+        "xxxxx",
+        "n"
+      ],
+      [
+        "vy",
+        "x"
+      ],
+      [
+        "wv",
+        "x"
+      ],
+      [
+        "}",
+        "ÂĢ"
+      ],
+      [
+        "Â",
+        "¸"
+      ],
+      [
+        "Â",
+        "º"
+      ],
+      [
+        "xx",
+        "vy"
+      ],
+      [
+        "yxxxx",
+        "xxy"
+      ],
+      [
+        "yxxxx",
+        "wy"
+      ],
+      [
+        "xv",
+        "t"
+      ],
+      [
+        "zw",
+        "x"
+      ],
+      [
+        "yxxxxxw",
+        "xxxxxy"
+      ],
+      [
+        "Ãĺ",
+        "Ã¥Ã°"
+      ],
+      [
+        "s",
+        "z"
+      ],
+      [
+        "y",
+        "xy"
+      ],
+      [
+        "Ã",
+        "ĭ"
+      ],
+      [
+        "xy",
+        "xww"
+      ],
+      [
+        "xw",
+        "xxy"
+      ],
+      [
+        "xxw",
+        "x"
+      ],
+      [
+        "ww",
+        "xw"
+      ],
+      [
+        "w",
+        "u"
+      ],
+      [
+        "w",
+        "xxv"
+      ],
+      [
+        "Â",
+        "·"
+      ],
+      [
+        "ġ",
+        "{"
+      ],
+      [
+        "wy",
+        "xz"
+      ],
+      [
+        "Ã¡",
+        "ÃŁÃ°"
+      ],
+      [
+        "v",
+        "s"
+      ],
+      [
+        "v",
+        "xz"
+      ],
+      [
+        "Ã",
+        "į"
+      ],
+      [
+        "Ã",
+        "İ"
+      ],
+      [
+        "xxxx",
+        "v"
+      ],
+      [
+        "xw",
+        "xww"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "x"
+      ],
+      [
+        "xxy",
+        "xyy"
+      ],
+      [
+        "xyy",
+        "z"
+      ],
+      [
+        "uz",
+        "x"
+      ],
+      [
+        "w",
+        "xxxy"
+      ],
+      [
+        "|",
+        "ÂĢ"
+      ],
+      [
+        "Ã",
+        "Ģ"
+      ],
+      [
+        "Ã",
+        "Ĩ"
+      ],
+      [
+        "xxxw",
+        "xxxxxw"
+      ],
+      [
+        "yy",
+        "xxy"
+      ],
+      [
+        "xxxyy",
+        "z"
+      ],
+      [
+        "s",
+        "y"
+      ],
+      [
+        "t",
+        "t"
+      ],
+      [
+        "u",
+        "r"
+      ],
+      [
+        "Â",
+        "»"
+      ],
+      [
+        "Ã",
+        "ĩ"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      [
+        "u",
+        "xy"
+      ],
+      [
+        "v",
+        "xx"
+      ],
+      [
+        "y",
+        "xxx"
+      ],
+      [
+        "y",
+        "xxw"
+      ],
+      [
+        "~",
+        "~"
+      ],
+      [
+        "Ã",
+        "Ī"
+      ],
+      [
+        "xw",
+        "wy"
+      ],
+      [
+        "xxxw",
+        "u"
+      ],
+      [
+        "xxxxx",
+        "oxxxxx"
+      ],
+      [
+        "yy",
+        "z"
+      ],
+      [
+        "xu",
+        "s"
+      ],
+      [
+        "xu",
+        "y"
+      ],
+      [
+        "wxxxxy",
+        "yxxxxxw"
+      ],
+      [
+        "Ã£",
+        "ÃŀÃ°"
+      ],
+      [
+        "Ã",
+        "Ħ"
+      ],
+      [
+        "ġ",
+        "Âģ"
+      ],
+      [
+        "xxxx",
+        "yw"
+      ],
+      [
+        "xxxw",
+        "xz"
+      ],
+      [
+        "xxxxx",
+        "nxxxxx"
+      ],
+      [
+        "pxxxxx",
+        "t"
+      ],
+      [
+        "mxxxxx",
+        "p"
+      ],
+      [
+        "y",
+        "v"
+      ],
+      [
+        "Ā",
+        "Âģ"
+      ],
+      [
+        "xxxx",
+        "zz"
+      ],
+      [
+        "zw",
+        "xw"
+      ],
+      [
+        "Ãł",
+        "ÃłÃ°"
+      ],
+      [
+        "{",
+        "ÂĢ"
+      ],
+      [
+        "~",
+        "|"
+      ],
+      [
+        "~",
+        "ÂĢ"
+      ],
+      [
+        "Ā",
+        "ÂĨ"
+      ],
+      [
+        "xxxy",
+        "yw"
+      ],
+      [
+        "yy",
+        "xxx"
+      ],
+      [
+        "yy",
+        "xxw"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxxx"
+      ],
+      [
+        "ÃĴ",
+        "Ã¨Ã°"
+      ],
+      [
+        "q",
+        "x"
+      ],
+      [
+        "~",
+        "ġ"
+      ],
+      [
+        "Â",
+        "¹"
+      ],
+      [
+        "xx",
+        "zy"
+      ],
+      [
+        "xxxy",
+        "v"
+      ],
+      [
+        "xxxy",
+        "yxxxx"
+      ],
+      [
+        "ww",
+        "xy"
+      ],
+      [
+        "ww",
+        "xxx"
+      ],
+      [
+        "xu",
+        "u"
+      ],
+      [
+        "xxxv",
+        "w"
+      ],
+      [
+        "yxxxxw",
+        "wxxxxxy"
+      ],
+      [
+        "ÃĽ",
+        "Ã£Ã°"
+      ],
+      [
+        "t",
+        "s"
+      ],
+      [
+        "xx",
+        "s"
+      ],
+      [
+        "xxxxxxxx",
+        "y"
+      ],
+      [
+        "xw",
+        "u"
+      ],
+      [
+        "yxxxx",
+        "yxxxxxy"
+      ],
+      [
+        "wy",
+        "z"
+      ],
+      [
+        "Ã®",
+        "Ã°"
+      ],
+      [
+        "z",
+        "yw"
+      ],
+      [
+        "Â",
+        "¿"
+      ],
+      [
+        "ġ",
+        "|"
+      ],
+      [
+        "ġ",
+        "~"
+      ],
+      [
+        "xx",
+        "zw"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxxxxxxxxx"
+      ],
+      [
+        "xxxy",
+        "xz"
+      ],
+      [
+        "xxxxxy",
+        "y"
+      ],
+      [
+        "xxxxxy",
+        "xxxxxw"
+      ],
+      [
+        "xxxxxxxxxxxx",
+        "w"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxx",
+        "xxxw"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "x"
+      ],
+      [
+        "Ãŀ",
+        "Ã¡Ã°"
+      ],
+      [
+        "x",
+        "p"
+      ],
+      [
+        "y",
+        "xxz"
+      ],
+      [
+        "xy",
+        "v"
+      ],
+      [
+        "xxy",
+        "xw"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxx"
+      ],
+      [
+        "xv",
+        "z"
+      ],
+      [
+        "xxxww",
+        "z"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxx",
+        "xxx"
+      ],
+      [
+        "Ã¥",
+        "ÃľÃ°"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxx"
+      ],
+      [
+        "r",
+        "x"
+      ],
+      [
+        "t",
+        "xxxxx"
+      ],
+      [
+        "~",
+        "Âģ"
+      ],
+      [
+        "Ã",
+        "ģ"
+      ],
+      [
+        "xxw",
+        "xx"
+      ],
+      [
+        "xz",
+        "v"
+      ],
+      [
+        "ww",
+        "v"
+      ],
+      [
+        "xu",
+        "x"
+      ],
+      [
+        "i",
+        "xxxxx"
+      ],
+      [
+        "m",
+        "xyxxx"
+      ],
+      [
+        "w",
+        "wy"
+      ],
+      [
+        "z",
+        "x"
+      ],
+      [
+        "Ā",
+        "ÂĢ"
+      ],
+      [
+        "xy",
+        "xxxw"
+      ],
+      [
+        "xw",
+        "z"
+      ],
+      [
+        "xu",
+        "w"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxxxxx"
+      ],
+      [
+        "xxxv",
+        "u"
+      ],
+      [
+        "pxxxxx",
+        "mxxxxxp"
+      ],
+      [
+        "ÃĶ",
+        "Ã§Ã°"
+      ],
+      [
+        "s",
+        "p"
+      ],
+      [
+        "y",
+        "ww"
+      ],
+      [
+        "y",
+        "xxv"
+      ],
+      [
+        "z",
+        "xx"
+      ],
+      [
+        "|",
+        "Âģ"
+      ],
+      [
+        "xxxx",
+        "vu"
+      ],
+      [
+        "xxxy",
+        "wy"
+      ],
+      [
+        "xxw",
+        "xxy"
+      ],
+      [
+        "wxxxx",
+        "z"
+      ],
+      [
+        "wxxxx",
+        "xxy"
+      ],
+      [
+        "ÂĢ",
+        "Âģ"
+      ],
+      [
+        "wxxxxxy",
+        "xxxxxw"
+      ],
+      [
+        "Ã¦",
+        "ÃľÃ°"
+      ],
+      [
+        "ÃĻ",
+        "Ã¤Ã°"
+      ],
+      [
+        "r",
+        "z"
+      ],
+      [
+        "s",
+        "x"
+      ],
+      [
+        "w",
+        "vy"
+      ],
+      [
+        "y",
+        "xxxw"
+      ],
+      [
+        "y",
+        "xxy"
+      ],
+      [
+        "{",
+        "Âģ"
+      ],
+      [
+        "{",
+        "Âĩ"
+      ],
+      [
+        "Â",
+        "¾"
+      ],
+      [
+        "xxxx",
+        "yxxxxxy"
+      ],
+      [
+        "xxxxxxxx",
+        "xxxxx"
+      ],
+      [
+        "yy",
+        "xy"
+      ],
+      [
+        "xu",
+        "v"
+      ],
+      [
+        "xxxxxxxxxxxw",
+        "xxxxxw"
+      ],
+      [
+        "xxxxxpxxxxx",
+        "n"
+      ],
+      [
+        "s",
+        "o"
+      ],
+      [
+        "w",
+        "xxxw"
+      ],
+      [
+        "x",
+        "l"
+      ],
+      [
+        "Ā",
+        "ġ"
+      ],
+      [
+        "Ā",
+        "Âĥ"
+      ],
+      [
+        "Ā",
+        "ÂĦ"
+      ],
+      [
+        "xw",
+        "xwv"
+      ],
+      [
+        "xxxy",
+        "ww"
+      ],
+      [
+        "xxw",
+        "v"
+      ],
+      [
+        "xxy",
+        "yy"
+      ],
+      [
+        "yw",
+        "xz"
+      ],
+      [
+        "xxxxxxxxxxxx",
+        "xxxw"
+      ],
+      [
+        "xyy",
+        "x"
+      ],
+      [
+        "xxxxxxxxxxxw",
+        "xxxx"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxy"
+      ],
+      [
+        "u",
+        "xz"
+      ],
+      [
+        "v",
+        "tx"
+      ],
+      [
+        "w",
+        "xxx"
+      ],
+      [
+        "Ā",
+        "~"
+      ],
+      [
+        "Ā",
+        "ÂĪ"
+      ],
+      [
+        "ġ",
+        "ġ"
+      ],
+      [
+        "xxxxxxxx",
+        "w"
+      ],
+      [
+        "xxxxxxxx",
+        "xxyy"
+      ],
+      [
+        "xw",
+        "xxxz"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxx"
+      ],
+      [
+        "yxxxx",
+        "yxxxxxw"
+      ],
+      [
+        "xxw",
+        "xyy"
+      ],
+      [
+        "xxy",
+        "xz"
+      ],
+      [
+        "xv",
+        "s"
+      ],
+      [
+        "yw",
+        "xxw"
+      ],
+      [
+        "xxxxy",
+        "v"
+      ],
+      [
+        "xxxxw",
+        "z"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxxxxxx"
+      ],
+      [
+        "xxxxxxxxxxxy",
+        "xxxxxy"
+      ],
+      [
+        "Ãļ",
+        "Ã°"
+      ],
+      [
+        "q",
+        "z"
+      ],
+      [
+        "w",
+        "x"
+      ],
+      [
+        "Ā",
+        "}"
+      ],
+      [
+        "xw",
+        "yy"
+      ],
+      [
+        "yw",
+        "v"
+      ],
+      [
+        "xxxxw",
+        "wxxxxxy"
+      ],
+      [
+        "xww",
+        "z"
+      ],
+      [
+        "yz",
+        "x"
+      ],
+      [
+        "yxxxxw",
+        "wxxxx"
+      ],
+      [
+        "yxxxxw",
+        "wxxxxy"
+      ],
+      [
+        "xt",
+        "r"
+      ],
+      [
+        "xyw",
+        "xy"
+      ],
+      [
+        "nxxxxx",
+        "pxxxxxt"
+      ],
+      [
+        "k",
+        "xxxxx"
+      ],
+      [
+        "q",
+        "y"
+      ],
+      [
+        "t",
+        "p"
+      ],
+      [
+        "t",
+        "q"
+      ],
+      [
+        "t",
+        "u"
+      ],
+      [
+        "t",
+        "xy"
+      ],
+      [
+        "v",
+        "xv"
+      ],
+      [
+        "w",
+        "xz"
+      ],
+      [
+        "Ã",
+        "¯"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxw"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxy"
+      ],
+      [
+        "yy",
+        "xz"
+      ],
+      [
+        "wy",
+        "xxxw"
+      ],
+      [
+        "ÂĢ",
+        "|"
+      ],
+      [
+        "ÂĢ",
+        "}"
+      ],
+      [
+        "ww",
+        "xx"
+      ],
+      [
+        "yw",
+        "xx"
+      ],
+      [
+        "yw",
+        "xxy"
+      ],
+      [
+        "vy",
+        "xy"
+      ],
+      [
+        "xxxxxxxxxx",
+        "yxxxx"
+      ],
+      [
+        "xxxxxxxxxxxy",
+        "xxxx"
+      ],
+      [
+        "xxxxxxxxxxxw",
+        "xxxxxy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxx"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxx",
+        "x"
+      ],
+      [
+        "i",
+        "xxxww"
+      ],
+      [
+        "s",
+        "s"
+      ],
+      [
+        "w",
+        "xxz"
+      ],
+      [
+        "y",
+        "zw"
+      ],
+      [
+        "}",
+        "ÂĤ"
+      ],
+      [
+        "xw",
+        "t"
+      ],
+      [
+        "xxxxx",
+        "u"
+      ],
+      [
+        "xxw",
+        "wy"
+      ],
+      [
+        "xxy",
+        "xx"
+      ],
+      [
+        "ÂĢ",
+        "{"
+      ],
+      [
+        "xv",
+        "xy"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxx"
+      ],
+      [
+        "xt",
+        "s"
+      ],
+      [
+        "yxxxxy",
+        "xy"
+      ],
+      [
+        "ÃĴ",
+        "y"
+      ],
+      [
+        "t",
+        "o"
+      ],
+      [
+        "w",
+        "xv"
+      ],
+      [
+        "y",
+        "xxyy"
+      ],
+      [
+        "z",
+        "vx"
+      ],
+      [
+        "Ā",
+        "|"
+      ],
+      [
+        "Ā",
+        "ÂĤ"
+      ],
+      [
+        "ġ",
+        "ÂĤ"
+      ],
+      [
+        "xx",
+        "yxxxxw"
+      ],
+      [
+        "xw",
+        "xxxxxy"
+      ],
+      [
+        "xw",
+        "xxv"
+      ],
+      [
+        "xxxxxxxxxxxxxxxx",
+        "xxxxxxxxxxx"
+      ],
+      [
+        "xxy",
+        "yz"
+      ],
+      [
+        "yy",
+        "xxxw"
+      ],
+      [
+        "zw",
+        "xxw"
+      ],
+      [
+        "xxxyy",
+        "p"
+      ],
+      [
+        "xxxxw",
+        "wxxxx"
+      ],
+      [
+        "Ã¢",
+        "ÃŀÃ°"
+      ],
+      [
+        "Ãĸ",
+        "Ã¦Ã°"
+      ],
+      [
+        "l",
+        "xxxxx"
+      ],
+      [
+        "p",
+        "z"
+      ],
+      [
+        "r",
+        "w"
+      ],
+      [
+        "r",
+        "y"
+      ],
+      [
+        "s",
+        "w"
+      ],
+      [
+        "y",
+        "x"
+      ],
+      [
+        "ġ",
+        "}"
+      ],
+      [
+        "xxxx",
+        "xxxy"
+      ],
+      [
+        "xxxx",
+        "zy"
+      ],
+      [
+        "xxxx",
+        "yxxxxxw"
+      ],
+      [
+        "xxxx",
+        "vv"
+      ],
+      [
+        "xy",
+        "yw"
+      ],
+      [
+        "xxw",
+        "yy"
+      ],
+      [
+        "wy",
+        "xxy"
+      ],
+      [
+        "ÂĢ",
+        "ġ"
+      ],
+      [
+        "xxxxxy",
+        "xxxxy"
+      ],
+      [
+        "xxxxy",
+        "xy"
+      ],
+      [
+        "xxxxxxxxxxxx",
+        "xxxy"
+      ],
+      [
+        "xu",
+        "z"
+      ],
+      [
+        "zy",
+        "xxy"
+      ],
+      [
+        "xt",
+        "q"
+      ],
+      [
+        "xwxy",
+        "x"
+      ],
+      [
+        "Ã¦",
+        "ÃĽÃ°"
+      ],
+      [
+        "Ã°y",
+        "x"
+      ],
+      [
+        "xxxxxxxxxxxxxxxxxxxxxxxx",
+        "xxxxxw"
+      ],
+      [
+        "Ãļ",
+        "Ã¤Ã°"
+      ],
+      [
+        "k",
+        "xxxyy"
+      ],
+      [
+        "k",
+        "xxxww"
+      ],
+      [
+        "s",
+        "r"
+      ],
+      [
+        "u",
+        "xx"
+      ],
+      [
+        "}",
+        "Âģ"
+      ],
+      [
+        "Ã",
+        "Ĥ"
+      ],
+      [
+        "ġ",
+        "Âĥ"
+      ],
+      [
+        "ġ",
+        "ÂĦ"
+      ],
+      [
+        "xxxx",
+        "u"
+      ],
+      [
+        "xxxx",
+        "xxx"
+      ],
+      [
+        "xy",
+        "yy"
+      ],
+      [
+        "xxw",
+        "xz"
+      ],
+      [
+        "xxw",
+        "xxxxxw"
+      ],
+      [
+        "xxy",
+        "xyz"
+      ],
+      [
+        "xxxxxw",
+        "y"
+      ],
+      [
+        "xxxxy",
+        "yxxxxxw"
+      ],
+      [
+        "vy",
+        "xw"
+      ],
+      [
+        "xt",
+        "w"
+      ],
+      [
+        "xyw",
+        "x"
+      ],
+      [
+        "vz",
+        "x"
+      ],
+      [
+        "mxxxxx",
+        "s"
+      ],
+      [
+        "xyxz",
+        "z"
+      ],
+      [
+        "t",
+        "xx"
+      ]
+    ]
+  }
+}

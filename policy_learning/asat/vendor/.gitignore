@@ -1,0 +1,2 @@
+# keep the vendored ActionCodec2 source complete (the repo root ignores every data/ directory)
+!actioncodec2/src/actioncodec2/vla/data/

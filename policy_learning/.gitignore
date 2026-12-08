@@ -45,3 +45,7 @@ repos/
 batch_*/
 datasets/
 packages/
+
+# ASAT branch: ActionCodec2 deployment env built by asat/setup_deploy.sh; downloaded checkpoints
+asat/.venv-ac2/
+asat/checkpoints/
