@@ -8,6 +8,12 @@ CHECKPOINT="${CHECKPOINT:-$ROBO_ROOT/runs/fanuc_haptic/checkpoints/ckpt_step_000
 CONFIG="${CONFIG:-$ROBO_ROOT/src/policies/config/fanuc_haptic_1s.json}"
 POLICY_HOST="${POLICY_HOST:-127.0.0.1}"
 POLICY_PORT="${POLICY_PORT:-9555}"
+# POLICY_SERVER_MODE=local (default): start the policy server here (conda env robopolicy).
+# POLICY_SERVER_MODE=external: a server is already listening on POLICY_HOST:POLICY_PORT (e.g. on a GPU machine behind
+#   an SSH tunnel); only the robot client is started. CONFIG is still needed for the observation history lengths.
+# POLICY_SERVER_SCRIPT: server to start in local mode (default RoboPolicy's; ASAT baselines: asat/policy_server.py).
+POLICY_SERVER_MODE="${POLICY_SERVER_MODE:-local}"
+POLICY_SERVER_SCRIPT="${POLICY_SERVER_SCRIPT:-$ROBO_ROOT/scripts/policies/fanuc_policy_server.py}"
 read -r N_OBS_STEPS N_IMAGE_OBS_STEPS < <(
 python3 - "$CONFIG" <<'PY'
 import json
@@ -37,13 +43,17 @@ for feature in payload.get("feature", {}).get("features", []):
 print(state_steps if state_steps is not None else steps, image_steps)
 PY
 )
-CHECKPOINT_DIR="$(cd "$(dirname "$CHECKPOINT")" && pwd)"
-CHECKPOINT_FILENAME="$(basename "$CHECKPOINT")"
-CHECKPOINT_STEM="${CHECKPOINT_FILENAME%.pt}"
-# Keep recordings from every exact checkpoint in a separate directory.  Using
-# the full checkpoint stem also distinguishes final and interim training steps.
-DEFAULT_RECORD_ROOT="$CHECKPOINT_DIR/$CHECKPOINT_STEM/deploy_recordings"
-POLICY_RECORD_ROOT="${POLICY_RECORD_ROOT:-$DEFAULT_RECORD_ROOT}"
+if [[ "$POLICY_SERVER_MODE" == external ]]; then
+  : "${POLICY_RECORD_ROOT:?set POLICY_RECORD_ROOT in external mode (the checkpoint lives on the server machine)}"
+else
+  CHECKPOINT_DIR="$(cd "$(dirname "$CHECKPOINT")" && pwd)"
+  CHECKPOINT_FILENAME="$(basename "$CHECKPOINT")"
+  CHECKPOINT_STEM="${CHECKPOINT_FILENAME%.pt}"
+  # Keep recordings from every exact checkpoint in a separate directory.  Using
+  # the full checkpoint stem also distinguishes final and interim training steps.
+  DEFAULT_RECORD_ROOT="$CHECKPOINT_DIR/$CHECKPOINT_STEM/deploy_recordings"
+  POLICY_RECORD_ROOT="${POLICY_RECORD_ROOT:-$DEFAULT_RECORD_ROOT}"
+fi
 
 cleanup() {
   if [[ -n "${SERVER_PID:-}" ]]; then
@@ -67,25 +77,32 @@ PY
 }
 trap cleanup EXIT INT TERM HUP
 
-cd "$ROBO_ROOT"
-"$CONDA_BIN" run --no-capture-output -n robopolicy python -u \
-  "$ROBO_ROOT/scripts/policies/fanuc_policy_server.py" \
-  --checkpoint "$CHECKPOINT" \
-  --config "$CONFIG" \
-  --host "$POLICY_HOST" \
-  --port "$POLICY_PORT" &
-SERVER_PID=$!
-
-for _ in $(seq 1 120); do
-  if bash -c ":</dev/tcp/$POLICY_HOST/$POLICY_PORT" 2>/dev/null; then
-    break
-  fi
-  if ! kill -0 "$SERVER_PID" 2>/dev/null; then
-    echo "Policy server exited before opening $POLICY_HOST:$POLICY_PORT" >&2
+if [[ "$POLICY_SERVER_MODE" == external ]]; then
+  if ! bash -c ":</dev/tcp/$POLICY_HOST/$POLICY_PORT" 2>/dev/null; then
+    echo "No policy server on $POLICY_HOST:$POLICY_PORT (POLICY_SERVER_MODE=external)" >&2
     exit 1
   fi
-  sleep 1
-done
+else
+  cd "$ROBO_ROOT"
+  "$CONDA_BIN" run --no-capture-output -n robopolicy python -u \
+    "$POLICY_SERVER_SCRIPT" \
+    --checkpoint "$CHECKPOINT" \
+    --config "$CONFIG" \
+    --host "$POLICY_HOST" \
+    --port "$POLICY_PORT" &
+  SERVER_PID=$!
+
+  for _ in $(seq 1 120); do
+    if bash -c ":</dev/tcp/$POLICY_HOST/$POLICY_PORT" 2>/dev/null; then
+      break
+    fi
+    if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+      echo "Policy server exited before opening $POLICY_HOST:$POLICY_PORT" >&2
+      exit 1
+    fi
+    sleep 1
+  done
+fi
 
 cd "$SCRIPT_DIR"
 "$CONDA_BIN" run --no-capture-output -n fanuc-realsense python -u \

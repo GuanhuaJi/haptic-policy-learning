@@ -102,6 +102,17 @@ class SplineCodec(Codec):
         return _x01(np.einsum("hk,nka->nha", self.z["B"], c)), np.ones(len(rows), bool)
 
 
+def _byte_decoder() -> dict:
+    """GPT-2 / tokenizers ByteLevel: printable unicode char -> byte."""
+    bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))
+    cs = bs[:]
+    n = 0
+    for b in range(256):
+        if b not in bs:
+            bs.append(b); cs.append(256 + n); n += 1
+    return {chr(c): b for b, c in zip(bs, cs)}
+
+
 class FastCodec(Codec):
     """Official FAST processor (BSplineEncoder third_party/ref_code/fast). Lenient decode as in our ArmTrack wrapper:
     a stream whose BPE decode does not give exactly 16 x 6 DCT symbols is truncated / zero-filled and flagged."""
@@ -116,6 +127,71 @@ class FastCodec(Codec):
         from processing_action_tokenizer import UniversalActionProcessor
         self.proc = UniversalActionProcessor.from_pretrained(str(self.reps_dir / "fast_tokenizer"))
         assert abs(float(self.proc.scale) - float(self.z["scale"])) < 1e-9
+        self._build_grammar()
+
+    def _build_grammar(self):
+        """FAST grammar (port of BSplineEncoder EXP/ArmTrack armtrack/grammar.py FASTGrammar): the byte-level BPE bytes
+        must form UTF-8 characters whose code points lie in the fitted symbol alphabet [0, max_token - min_token],
+        exactly 16 x 6 of them, then EOS; a token is legal only if the stream can still be completed within the canvas.
+        max_token is recomputed from the fit data with the official fit's formula (it is not saved)."""
+        from scipy.fft import dct
+        idx = np.load(self.reps_dir / "index.npz")
+        xa = np.load(self.reps_dir / "raw.npz")["x"][~idx["val"]][..., idx["active"]].astype(np.float64)
+        q = np.around(np.concatenate([dct(a, axis=0, norm="ortho").flatten() for a in xa]) * self.proc.scale)
+        assert int(q.min()) == int(self.proc.min_token), (q.min(), self.proc.min_token)
+        amax = int(q.max()) - int(self.proc.min_token)
+        assert 127 < amax < 2048, amax
+        lead_max, cont_lim = 0xC0 | (amax >> 6), 0x80 | (amax & 63)
+        dec = _byte_decoder()
+        V, self.N, self.L = self.vocab, H * A, self.seq_len
+        ok = np.zeros((3, V), bool); end = np.zeros((3, V), np.int64); add = np.zeros((3, V), np.int64)
+        for t in range(V):
+            chars = self.proc.bpe_tokenizer.convert_ids_to_tokens(t)
+            if not chars or any(c not in dec for c in chars):
+                continue
+            bts = [dec[c] for c in chars]
+            for p0 in range(3):
+                p, n, good = p0, 0, True
+                for b in bts:
+                    if p == 0:
+                        if b < 0x80:
+                            n += 1
+                        elif 0xC2 <= b < lead_max:
+                            p = 1
+                        elif b == lead_max:
+                            p = 2
+                        else:
+                            good = False; break
+                    elif 0x80 <= b <= (0xBF if p == 1 else cont_lim):
+                        n += 1; p = 0
+                    else:
+                        good = False; break
+                ok[p0, t], end[p0, t], add[p0, t] = good, p, n
+        feas = np.zeros((3, self.L + 1, self.N + 1), bool)
+        feas[0, 0, 0] = True
+        for r in range(1, self.L + 1):
+            feas[:, r] = feas[:, r - 1]
+            for p0 in range(3):
+                for t in np.nonzero(ok[p0])[0]:
+                    a, e = add[p0, t], end[p0, t]
+                    if a <= self.N:
+                        feas[p0, r, a:] |= feas[e, r - 1, :self.N + 1 - a]
+        self._ok, self._end, self._add, self._feas = ok, end, add, feas
+
+    def allowed(self, prefixes) -> np.ndarray:
+        m = np.zeros((len(prefixes), self.vocab + 1), bool)
+        for i, pre in enumerate(prefixes):
+            if any(t >= self.vocab for t in pre):                  # row already ended (EOS / PAD)
+                continue
+            p = n = 0
+            for t in pre:
+                n, p = n + self._add[p, t], self._end[p, t]
+            r = int(np.clip(self.L - 2 - len(pre), 0, self.L))
+            n2 = n + self._add[p]
+            can = self._feas[self._end[p], r, np.clip(self.N - n2, 0, self.N)]
+            m[i, :self.vocab] = self._ok[p] & (n2 <= self.N) & can
+            m[i, self.EOS] = (n == self.N) and (p == 0)
+        return m
 
     def decode(self, rows):
         from scipy.fft import idct
@@ -156,9 +232,22 @@ class ACodec2Codec(Codec):
         self.proc = subprocess.Popen([ac2_py, str(HERE / "acodec2_worker.py"), str(self.reps_dir / "acodec2_tokenizer")],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env=env)
 
+    def _ask(self, req: dict) -> dict:
+        self.proc.stdin.write(json.dumps(req) + "\n")
+        return json.loads(self.proc.stdout.readline())
+
+    def allowed(self, prefixes) -> np.ndarray:
+        """(B, vocab + 1) legal next outputs (action ids, EOS) under the official ActionCodec2 grammar: while the
+        stream is incomplete its next_token_mask, once complete only EOS (as the released constrained decoder)."""
+        res = self._ask({"op": "mask", "prefixes": [[int(t) for t in p] for p in prefixes]})
+        m = np.zeros((len(prefixes), self.vocab + 1), bool)
+        for i, (ids, done) in enumerate(zip(res["allowed"], res["complete"])):
+            m[i, ids] = True
+            m[i, self.EOS] = bool(done)
+        return m
+
     def decode(self, rows):
-        self.proc.stdin.write(json.dumps([[int(t) for t in r] for r in rows]) + "\n")
-        res = json.loads(self.proc.stdout.readline())
+        res = self._ask({"op": "decode", "streams": [[int(t) for t in r] for r in rows]})
         b = np.array(res["x"], np.float64)                         # (B, 16, 7): pos - mid | rotvec | gripper
         valid = np.array(res["valid"], bool)
         y = b[..., 5] + self.yaw_mid

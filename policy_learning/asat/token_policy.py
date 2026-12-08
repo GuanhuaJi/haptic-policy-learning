@@ -99,6 +99,7 @@ class TokenARTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
             raise ValueError("state auxiliary losses are not supported by the token policy (they are 0 in this setup)")
         self._architecture_config["token_policy"] = codec.info()
         self.last_decode_valid = float("nan")
+        self.use_grammar = True          # FAST / ActionCodec2 decode under their grammar (codec.allowed); others none
 
     def compute_loss(self, actions: Tensor, robot_state: Tensor, images: Tensor, task_indices: Tensor,
                      force: Tensor | None = None, flow_algo=None, token_ids: Tensor | None = None) -> Tensor:
@@ -124,10 +125,15 @@ class TokenARTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
         B, dev = int(robot_state.shape[0]), robot_state.device
         seq = torch.full((B, 1), head.BOS, dtype=torch.long, device=dev)
         done = torch.zeros(B, dtype=torch.bool, device=dev)
+        grammar = getattr(codec, "allowed", None) if self.use_grammar else None
         for _ in range(head.seq_len):
             logits = head(seq, context=g["context"], cond=cond)[:, -1].float()
             if not codec.variable:
                 logits[:, head.EOS] = -math.inf
+            if grammar is not None:                                       # grammar-constrained decoding
+                m = grammar([r for r in seq[:, 1:].tolist()])
+                m[~m.any(1), head.EOS] = True                             # dead end: stop (decodes invalid -> hold)
+                logits[~torch.from_numpy(m).to(logits.device)] = -math.inf
             nxt = logits.argmax(-1)
             nxt = torch.where(done, torch.full_like(nxt, head.PAD), nxt)
             done = done | (nxt == head.EOS)
