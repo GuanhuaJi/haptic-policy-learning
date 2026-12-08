@@ -495,6 +495,22 @@ def parse_args() -> argparse.Namespace:
         help="pipeline mode: launch a new inference every N executed steps (lower = fresher actions)",
     )
     parser.add_argument(
+        "--rtc",
+        action="store_true",
+        help=(
+            "pipeline mode: real-time chunking. Each request also sends which returned chunk is executing "
+            "(chunk_id), its index executed at the observation (start) and --rtc-delay-steps; a server that supports "
+            "it (policy_learning/asat/policy_server.py) returns a chunk whose first steps continue the executing one. "
+            "Without --rtc the pipeline is naive async (unchanged)."
+        ),
+    )
+    parser.add_argument(
+        "--rtc-delay-steps",
+        type=int,
+        default=2,
+        help="RTC: control steps expected to run during one inference (>= measured latency x control rate)",
+    )
+    parser.add_argument(
         "--rotation-encoding",
         choices=("quat", "yaw"),
         default="quat",
@@ -1784,7 +1800,7 @@ def run_pipelined_rollout(
     box_lock = threading.Lock()
     worker: threading.Thread | None = None
 
-    def infer_async(state_history: list, image_history: list, force_window: np.ndarray) -> None:
+    def infer_async(state_history: list, image_history: list, force_window: np.ndarray, rtc: dict | None) -> None:
         request = {
             "type": "predict",
             "external_bgr": image_history[-1][0],
@@ -1795,6 +1811,8 @@ def run_pipelined_rollout(
             "state_seq": [h[2] for h in state_history],
             "force_window": force_window,
         }
+        if rtc is not None:
+            request["rtc"] = rtc
         try:
             send_msg(policy, request)
             response = recv_msg(policy)
@@ -1805,6 +1823,8 @@ def run_pipelined_rollout(
 
     queue: list[np.ndarray] = []
     in_flight = False
+    adopted_id = None        # RTC: server chunk_id of the chunk being executed
+    chunk_pos = 0            # RTC: index (in that chunk) of the next waypoint to execute
     steps_since_obs = 0      # executed waypoints since the in-flight/last obs
     steps_since_replan = 10**9   # force an immediate first inference
     prev_target: np.ndarray | None = None
@@ -1840,6 +1860,10 @@ def run_pipelined_rollout(
                 offset = int(steps_since_obs)  # latency compensation
                 if offset < len(actions):
                     queue = [a for a in actions[offset:]]
+                    adopted_id, chunk_pos = response.get("chunk_id"), offset
+                    if args.rtc and offset > args.rtc_delay_steps:
+                        print(f"[rtc] inference took {offset} steps > --rtc-delay-steps {args.rtc_delay_steps}: "
+                              "switching outside the continued part", flush=True)
                 # else: prediction fully stale; keep executing the old queue
 
             # -- launch a new inference when due (single in-flight)
@@ -1850,9 +1874,12 @@ def run_pipelined_rollout(
                     in_flight = True
                     steps_since_obs = 0
                     steps_since_replan = 0
+                    rtc = None
+                    if args.rtc and adopted_id is not None and queue:
+                        rtc = {"chunk_id": adopted_id, "start": int(chunk_pos), "delay": int(args.rtc_delay_steps)}
                     worker = threading.Thread(
                         target=infer_async,
-                        args=(state_history, image_history, make_force_window(force_buf)),
+                        args=(state_history, image_history, make_force_window(force_buf), rtc),
                         daemon=True,
                     )
                     worker.start()
@@ -1898,6 +1925,7 @@ def run_pipelined_rollout(
             )
             prev_target = abs_action
             steps_since_obs += 1
+            chunk_pos += 1
             steps_since_replan += 1
             if key == ord("p"):
                 return current, "PICTURE_REQUESTED"
@@ -2210,6 +2238,10 @@ def main() -> None:
     # exceeds the returned chunk.
     if args.exec_steps < 1 or args.exec_steps > 64:
         raise ValueError("--exec-steps must be in [1, 64]")
+    if args.rtc and not args.pipeline:
+        raise ValueError("--rtc needs --pipeline (asynchronous execution)")
+    if args.rtc_delay_steps < 1:
+        raise ValueError("--rtc-delay-steps must be >= 1")
     if args.n_obs_steps < 1 or args.n_image_obs_steps < 1:
         raise ValueError("observation history lengths must be positive")
     anchor = load_anchor(args.anchor)

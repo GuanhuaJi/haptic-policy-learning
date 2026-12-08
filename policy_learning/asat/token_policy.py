@@ -22,16 +22,21 @@ import torch.nn.functional as F
 from torch import Tensor
 
 from policies.modules.policy_head.transformer import AdaLNTransformerBlock
+from policies.modules.transformer.transformer import KVCache
 from policies.modules.state.history_encoder import StateHistoryEncoder
 from policies.policies.flow_policy_transformer import FlowMatchingTransformerAttentionNetwork
+from rtc import euler_flow
 
 
-def _causal_block(block: AdaLNTransformerBlock, x: Tensor, cond: Tensor, context: Tensor, layer_idx: int) -> Tensor:
-    """AdaLNTransformerBlock.forward with a causal mask on the self-attention (same parameters)."""
-    sa_out, _ = block.self_attn(block.ada_norm1(x, cond), causal=True, layer_idx=layer_idx, cache_name="self")
+def _causal_block(block: AdaLNTransformerBlock, x: Tensor, cond: Tensor, context: Tensor, layer_idx: int,
+                  cache: KVCache | None = None) -> Tensor:
+    """AdaLNTransformerBlock.forward with a causal mask on the self-attention (same parameters). With `cache`, the
+    self-attention K/V of earlier tokens and the projected context K/V are reused (incremental decoding)."""
+    sa_out, _ = block.self_attn(block.ada_norm1(x, cond), causal=True, cache=cache, layer_idx=layer_idx,
+                                cache_name="self")
     x = x + block.drop1(sa_out)
-    ca_out, _ = block.cross_attn(block.ada_norm2(x, cond), context=context, layer_idx=layer_idx, cache_name="cross",
-                                 static_kv=True)
+    ca_out, _ = block.cross_attn(block.ada_norm2(x, cond), context=context, cache=cache, layer_idx=layer_idx,
+                                 cache_name="cross", static_kv=True)
     x = x + block.drop2(ca_out)
     return x + block.drop3(block.ff(block.ada_norm3(x, cond)))
 
@@ -79,12 +84,14 @@ class DiscreteARHead(nn.Module):
             s, _ = self.state_history_encoder.encode_components(robot_state)
         return torch.cat([self.cond_const.expand(B, -1).to(s.dtype), s], dim=-1)
 
-    def forward(self, tokens_in: Tensor, *, context: Tensor, cond: Tensor) -> Tensor:
+    def forward(self, tokens_in: Tensor, *, context: Tensor, cond: Tensor, cache: KVCache | None = None,
+                offset: int = 0) -> Tensor:
+        """tokens_in (B, T) at positions offset .. offset + T - 1 -> logits (B, T, vocab + 1)."""
         T = int(tokens_in.shape[1])
-        x = self.tok_emb(tokens_in) + self.pos_embed[:, :T]
+        x = self.tok_emb(tokens_in) + self.pos_embed[:, offset:offset + T]
         for i, block in enumerate(self.blocks):
-            x = _causal_block(block, x, cond, context, i)
-        return self.out_proj(self.out_norm(x))                            # (B, T, vocab + 1)
+            x = _causal_block(block, x, cond, context, i, cache)
+        return self.out_proj(self.out_norm(x))
 
 
 class TokenARTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
@@ -100,6 +107,9 @@ class TokenARTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
         self._architecture_config["token_policy"] = codec.info()
         self.last_decode_valid = float("nan")
         self.use_grammar = True          # FAST / ActionCodec2 decode under their grammar (codec.allowed); others none
+        self.use_cache = True            # KV-cached incremental decoding
+        self.rtc_cond: dict | None = None
+        self.rtc_last: dict | None = None
 
     def compute_loss(self, actions: Tensor, robot_state: Tensor, images: Tensor, task_indices: Tensor,
                      force: Tensor | None = None, flow_algo=None, token_ids: Tensor | None = None) -> Tensor:
@@ -119,15 +129,27 @@ class TokenARTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
     def generate_actions(self, *, robot_state: Tensor, images: Tensor, task_indices: Tensor,
                          force: Tensor | None = None, batch_size: int | None = None, flow_algo=None,
                          guidance_scale: float | None = None, uncond_task_indices: Tensor | None = None) -> Tensor:
+        """Greedy AR decoding with a KV cache. self.rtc_cond = {"prefix_tokens": (B, P)} forces the first P tokens
+        (RTC hand-off, asat/rtc.py); FAST / ActionCodec2 are grammar-constrained. self.use_cache = False recomputes
+        the whole prefix every step (reference path)."""
         g = self.encode_observations(robot_state=robot_state, images=images, task_indices=task_indices, force=force)
         head, codec = self.policy_head, self.codec
         cond = head.condition(g["robot_state"])
         B, dev = int(robot_state.shape[0]), robot_state.device
+        prefix = (self.rtc_cond or {}).get("prefix_tokens")
         seq = torch.full((B, 1), head.BOS, dtype=torch.long, device=dev)
+        if prefix is not None:
+            seq = torch.cat([seq, torch.as_tensor(prefix, dtype=torch.long, device=dev)], 1)
         done = torch.zeros(B, dtype=torch.bool, device=dev)
         grammar = getattr(codec, "allowed", None) if self.use_grammar else None
-        for _ in range(head.seq_len):
-            logits = head(seq, context=g["context"], cond=cond)[:, -1].float()
+        cache = KVCache() if self.use_cache else None
+        fed = 0                                                            # tokens already in the cache
+        while seq.shape[1] - 1 < head.seq_len:
+            if cache is None:
+                logits = head(seq, context=g["context"], cond=cond)[:, -1].float()
+            else:
+                logits = head(seq[:, fed:], context=g["context"], cond=cond, cache=cache, offset=fed)[:, -1].float()
+                fed = seq.shape[1]
             if not codec.variable:
                 logits[:, head.EOS] = -math.inf
             if grammar is not None:                                       # grammar-constrained decoding
@@ -145,6 +167,7 @@ class TokenARTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
             rows.append([t for t in r[:r.index(head.EOS)]] if head.EOS in r else [t for t in r if t < head.vocab])
         x01, valid = codec.decode(rows)
         self.last_decode_valid = float(valid.mean())
+        self.rtc_last = {"tokens": rows, "x01": x01}
         return torch.from_numpy(x01).to(device=dev, dtype=robot_state.dtype)
 
 
@@ -158,6 +181,8 @@ class SplineFMTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
         super().__init__(**kwargs)
         self.ctrl = ctrl
         self._architecture_config["spline_fm"] = ctrl.info()
+        self.rtc_cond: dict | None = None
+        self.rtc_last: dict | None = None
 
     def compute_loss(self, actions: Tensor, robot_state: Tensor, images: Tensor, task_indices: Tensor,
                      force: Tensor | None = None, flow_algo=None, ctrl: Tensor | None = None) -> Tensor:
@@ -166,8 +191,29 @@ class SplineFMTransformerNetwork(FlowMatchingTransformerAttentionNetwork):
         return super().compute_loss(actions=ctrl.to(actions.device, actions.dtype), robot_state=robot_state,
                                     images=images, task_indices=task_indices, force=force, flow_algo=flow_algo)
 
-    def generate_actions(self, **kwargs) -> Tensor:
-        return self.ctrl.decode(super().generate_actions(**kwargs))
+    @torch.no_grad()
+    def generate_actions(self, *, robot_state: Tensor, images: Tensor, task_indices: Tensor,
+                         force: Tensor | None = None, batch_size: int | None = None, flow_algo=None,
+                         guidance_scale: float | None = None, uncond_task_indices: Tensor | None = None) -> Tensor:
+        """Same Euler sampler as RoboPolicy (asat/rtc.euler_flow). self.rtc_cond = {"known_ctrl01": (B, m, 6)} adds
+        Pi-GDM guidance toward the first m control points (RTC hand-off by subdivision) with a HARD mask (weight 1 on
+        those rows, 0 elsewhere): no soft conditioning / decaying weights, unlike RTC on raw actions."""
+        flow_algo = flow_algo or self.flow_algo
+        g = self.encode_observations(robot_state=robot_state, images=images, task_indices=task_indices, force=force)
+        B = int(robot_state.shape[0])
+        noise = torch.randn(B, self.horizon, self.action_dim, device=robot_state.device, dtype=robot_state.dtype)
+        known = (self.rtc_cond or {}).get("known_ctrl01")
+        if known is None:
+            c = euler_flow(self, g, noise, flow_algo)
+        else:
+            kt = torch.as_tensor(known, device=noise.device, dtype=noise.dtype)
+            tgt = torch.zeros_like(noise)
+            tgt[:, :kt.shape[1]] = kt
+            w = torch.zeros(self.horizon, device=noise.device, dtype=noise.dtype)
+            w[:kt.shape[1]] = 1.0
+            c = euler_flow(self, g, noise, flow_algo, target=tgt, weights=w)
+        self.rtc_last = {"ctrl01": c.float().cpu().numpy()}
+        return self.ctrl.decode(c)
 
 
 @dataclass
@@ -192,3 +238,34 @@ class TokenInputAdapter:
 
     def pack_infer(self, batch: dict[str, Any]) -> dict[str, Tensor]:
         return self.base.pack_infer(batch)
+
+
+class RawFMRTCNetwork(FlowMatchingTransformerAttentionNetwork):
+    """RoboPolicy's flow-matching policy, unchanged weights and sampler; self.rtc_cond = {"target": (B, 16, 8),
+    "weights": (16,)} turns sampling into RTC (Black et al. 2025, Pi-GDM guidance, asat/rtc.euler_flow)."""
+
+    def __init__(self, **kwargs) -> None:
+        super().__init__(**kwargs)
+        self.rtc_cond: dict | None = None
+        self.rtc_last: dict | None = None
+
+    @torch.no_grad()
+    def generate_actions(self, *, robot_state: Tensor, images: Tensor, task_indices: Tensor,
+                         force: Tensor | None = None, batch_size: int | None = None, flow_algo=None,
+                         guidance_scale: float | None = None, uncond_task_indices: Tensor | None = None) -> Tensor:
+        cond = self.rtc_cond or {}
+        if "target" not in cond:
+            x = super().generate_actions(robot_state=robot_state, images=images, task_indices=task_indices,
+                                         force=force, batch_size=batch_size, flow_algo=flow_algo,
+                                         guidance_scale=guidance_scale, uncond_task_indices=uncond_task_indices)
+        else:
+            flow_algo = flow_algo or self.flow_algo
+            g = self.encode_observations(robot_state=robot_state, images=images, task_indices=task_indices,
+                                         force=force)
+            B = int(robot_state.shape[0])
+            noise = torch.randn(B, self.horizon, self.action_dim, device=robot_state.device, dtype=robot_state.dtype)
+            tgt = torch.as_tensor(cond["target"], device=noise.device, dtype=noise.dtype)
+            w = torch.as_tensor(cond["weights"], device=noise.device, dtype=noise.dtype)
+            x = euler_flow(self, g, noise, flow_algo, target=tgt, weights=w)
+        self.rtc_last = {"x01": x.float().cpu().numpy()}
+        return x

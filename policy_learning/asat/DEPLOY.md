@@ -40,14 +40,26 @@ The server can also run on another GPU machine: same `serve.sh`, then `ssh -N -L
 on the robot PC before starting the client. Without POLICY_SERVER_MODE, run-policy-client.sh behaves as before
 (starts RoboPolicy's own server); `POLICY_SERVER_SCRIPT=asat/policy_server.py` makes it start ours instead.
 
+## Asynchronous execution with RTC
+
+Add to the client command: `--pipeline --rtc --rtc-delay-steps <D> --replan-steps 2` (drop `--exec-steps`).
+The robot keeps moving while the next chunk is inferred; with `--rtc` each request names the executing chunk, the step
+being executed and D, and the server (asat/policy_server.py) returns a continuation of it (asat/rtc.py):
+asat AR = subdivision of the executing spline, its first ceil(D/2)+3 control-point tokens forced (exact when the hand-off
+step is even); asat_fm = the same rows as a Pi-GDM target with a hard 0/1 mask; fm_raw = RTC (Black et al. 2025, Pi-GDM,
+soft-masked weights, beta 5); bin AR = committed steps' tokens forced; beast AR = its shifted control rows; fast /
+acodec2 / oat cannot continue a chunk (naive async). Set D >= inference latency x control rate (10 Hz): D = 1 for the
+flow models, D = 3 for AR; the client prints `[rtc] ...` when an inference took longer than D steps.
+`--pipeline` without `--rtc` is the original naive async. Offline check: `python asat/rtc_selftest.py`.
+
 ## Notes
 
-- Inference latency (RTX PRO 6000, batch 1, after warm-up): flow models ~33 ms; AR 105-300 ms (no KV cache yet).
-  Execution is synchronous like the original deployment (the robot waits during inference).
+- Inference latency (RTX PRO 6000, batch 1, after warm-up): flow models ~33 ms (Pi-GDM RTC ~2x); AR 80-250 ms with
+  the KV cache (tokens identical to uncached decoding). Without `--pipeline` execution is synchronous like the
+  original deployment (the robot waits during inference).
 - A token stream that does not decode is never executed: the server sends a "hold the current pose" chunk
   (gripper 0.5 = keep) and logs `[asat-runtime] WARNING`.
 - `bash asat/serve.sh` + `python asat/deploy_selftest.py asat/checkpoints/haptic_with_shade/*_ckpt_final.pt` checks
   every checkpoint offline (synthetic observations, latency).
-- RTC / asynchronous execution for ASAT is not wired yet (the client's `--pipeline` is naive async).
 - Maintainers (training machine): `asat/release_checkpoints.py` writes the release assets; upload with
   `gh release create asat-haptic_with_shade-seed0 runs/asat_release/haptic_with_shade/* --target ASAT`.
