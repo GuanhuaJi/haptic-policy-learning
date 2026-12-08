@@ -1,7 +1,8 @@
 """FAST (official Physical Intelligence processor, BSplineEncoder third_party/ref_code/fast) fitted on the TRAIN chunks.
 
 Rule (as in BSplineEncoder ArmTrack / WriteTrack): BPE vocab 1024, DCT scale rate-matched so the mean number of tokens
-per train chunk is closest to 30, among scales whose fit succeeds. Input = minmax chunk in [-1, 1] (16 x 8).
+per train chunk is closest to 30, among scales whose fit succeeds. Input = minmax chunk in [-1, 1], the 6 active dims
+(16 x 6); decode restores qx = qy = 0.
 Writes runs/asat_reps/<group>/fast.npz (ids padded with -1, lengths, scale) + fast_tokenizer/ + report_fast.json.
     python asat/build_fast.py --fast-dir /path/to/BSplineEncoder/third_party/ref_code/fast
 """
@@ -26,7 +27,7 @@ from processing_action_tokenizer import UniversalActionProcessor  # noqa: E402
 
 out = C.ROOT / "runs/asat_reps" / C.GROUP
 d = C.build()
-x = d["chunks"].astype(np.float64)
+x = C.to_active(d["chunks"].astype(np.float64))                 # 6 active dims; qx = qy = 0 restored on decode
 tr = x[~d["val"]]
 N, H, A = x.shape
 
@@ -56,8 +57,8 @@ ids = np.full((N, lens.max()), -1, np.int32)
 for i, t in enumerate(toks):
     ids[i, :len(t)] = t
 dec = np.asarray(proc.decode([list(t) for t in toks], time_horizon=H, action_dim=A))
-phys = C.denormalize(dec, d["lo"], d["hi"])
-np.savez(out / "fast.npz", ids=ids, lengths=lens, scale=best["scale"], vocab=1024)
+phys = C.denormalize(C.from_active(dec), d["lo"], d["hi"])
+np.savez(out / "fast.npz", ids=ids, lengths=lens, scale=best["scale"], vocab=1024, active=np.array(C.ACTIVE))
 rep = dict(rule=f"BPE vocab 1024, scale closest to mean {args.target} train tokens", sweep=rows, chosen=best,
            tokens_all=dict(mean=float(lens.mean()), p99=float(np.percentile(lens, 99)), max=int(lens.max())),
            tokens_val_mean=float(lens[d["val"]].mean()), recon=C.errors(phys, d["raw"]),

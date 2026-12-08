@@ -17,7 +17,7 @@ GROUP=${1:-haptic_with_shade}
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PL=$(dirname "$HERE")
 REPS=$PL/runs/asat_reps/$GROUP
-RUN_DIR=$REPS/oat_run
+RUN_DIR=$REPS/oat_run${OAT_RUN_SUFFIX-_6d}
 : "${BSPLINE_REPO:?set BSPLINE_REPO}"
 source "$BSPLINE_REPO/third_party/scripts/env_tok.sh" >/dev/null
 export CUDA_VISIBLE_DEVICES=${OAT_GPU:-0} WANDB_MODE=disabled OMP_NUM_THREADS=4 MKL_NUM_THREADS=4

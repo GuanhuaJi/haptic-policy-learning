@@ -17,6 +17,22 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 GROUP = "haptic_with_shade"
 H = 16
+# qx, qy (dims 3, 4) are identically 0 in this task (yaw only): token reps encode the 6 ACTIVE dims and the decoded
+# chunk is padded back to the 8-D action (qx = qy = 0) only when it is handed to the policy / robot.
+ACTIVE = [0, 1, 2, 5, 6, 7]
+CONST = [3, 4]
+
+
+def to_active(x: np.ndarray) -> np.ndarray:
+    return np.asarray(x)[..., ACTIVE]
+
+
+def from_active(y: np.ndarray, normalized: bool = True) -> np.ndarray:
+    """(..., 6) -> (..., 8); the constant dims get their value (physical 0; normalized -1 since min = max = 0)."""
+    y = np.asarray(y)
+    out = np.full(y.shape[:-1] + (8,), -1.0 if normalized else 0.0, dtype=y.dtype)
+    out[..., ACTIVE] = y
+    return out
 
 
 def group_spec(group: str = GROUP) -> dict:
@@ -67,6 +83,7 @@ def build(group: str = GROUP, ext: int = 22) -> dict:
             C.append(xn[s:s + H]); E.append(pad[s:s + ext]); R.append(a[s:s + H])
             demo.append(i); start.append(s); val.append(k in val_keys)
     assert sum(k in val_keys for k in keys) == len(val_keys)
+    assert all(np.all(a[:, CONST] == 0) for a in acts) and np.all(lo[CONST] == 0) and np.all(hi[CONST] == 0)
     return dict(chunks=np.stack(C), ext=np.stack(E), raw=np.stack(R), demo=np.array(demo, np.int32),
                 start=np.array(start, np.int32), val=np.array(val), keys=keys, lo=lo, hi=hi)
 

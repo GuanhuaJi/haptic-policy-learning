@@ -1,8 +1,9 @@
 """OAT dataset adapter (official TrainOATTokWorkspace, hydra `_target_`) serving the FANUC action chunks.
 
-Chunks = runs/asat_reps/<group>/raw.npz (asat/build_fixed_reps.py): every training-loader frame's 16 x 8 chunk,
-minmax-normalized to [-1, 1]; train = frames of the 44 training demos, validation = the 6 held-out demos.
-Same interface as oat.dataset.zarr_dataset.ZarrDataset: __len__ / __getitem__ -> {'obs': {}, 'action': (H, 8)},
+Chunks = runs/asat_reps/<group>/raw.npz (asat/build_fixed_reps.py): every training-loader frame's chunk,
+minmax-normalized to [-1, 1], restricted to the 6 active dims (index.npz 'active'; qx = qy = 0 are dropped);
+train = frames of the 44 training demos, validation = the 6 held-out demos.
+Same interface as oat.dataset.zarr_dataset.ZarrDataset: __len__ / __getitem__ -> {'obs': {}, 'action': (H, 6)},
 get_validation_dataset(), get_normalizer() (official LinearNormalizer, 'limits' mode, fitted on train entries).
 """
 import copy
@@ -19,8 +20,9 @@ class FanucChunkDataset(BaseDataset):
     def __init__(self, reps_dir: str, n_action_steps: int = 16):
         super().__init__()
         self.reps_dir = reps_dir
-        x = np.load(os.path.join(reps_dir, "raw.npz"))["x"].astype(np.float32)
-        self.val_mask = np.load(os.path.join(reps_dir, "index.npz"))["val"].astype(bool)
+        idx = np.load(os.path.join(reps_dir, "index.npz"))
+        x = np.load(os.path.join(reps_dir, "raw.npz"))["x"].astype(np.float32)[..., idx["active"]]   # 6 active dims
+        self.val_mask = idx["val"].astype(bool)
         assert x.ndim == 3 and x.shape[1] == n_action_steps, x.shape
         self._all = x
         self.chunks = np.ascontiguousarray(x[~self.val_mask])

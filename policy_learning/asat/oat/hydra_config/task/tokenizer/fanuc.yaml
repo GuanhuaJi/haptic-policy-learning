@@ -1,5 +1,5 @@
 # FANUC task config for the official OAT tokenizer recipe (train_oattok.yaml). Mirrors
-# oat/config/task/tokenizer/libero/libero10.yaml; only the action shape (8: position, quaternion, gripper) and the
+# oat/config/task/tokenizer/libero/libero10.yaml; only the action shape (6 active dims: position, qz, qw, gripper; qx = qy = 0 dropped) and the
 # dataset (per-frame training chunks of asat/build_fixed_reps.py, see asat/oat/fanuc_dataset.py) differ.
 name: fanuc
 
@@ -9,7 +9,7 @@ reps_dir: ???          # runs/asat_reps/<group>, set by asat/oat_train.sh
 
 shape_meta: &shape_meta
   action:
-    shape: [8]
+    shape: [6]
 
 dataset:
   _target_: fanuc_dataset.FanucChunkDataset
