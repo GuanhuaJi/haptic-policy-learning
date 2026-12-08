@@ -1,0 +1,220 @@
+"""Token codecs of the action representations in runs/asat_reps/<group>/ (built by asat/build_*.py).
+
+Every codec exposes
+    vocab        number of action tokens (ids 0 .. vocab-1); EOS = vocab, PAD = vocab + 1, BOS = vocab + 2
+    seq_len      canvas length L (fixed reps: their token count; variable reps: max stream length + 1 for EOS)
+    variable     True if streams have variable length (FAST, ActionCodec2): canvas = ids + [EOS] + [PAD] * ...
+    table()      TokenTable: (demo_key, frame_idx) -> precomputed canvas row (training targets)
+    decode(rows) list of token lists (no EOS / PAD) -> (x01 (B, 16, 8) float32, valid (B,) bool)
+x01 is RoboPolicy's minmax action space ((x - min) / (max - min + 1e-6), RobotProcessor), i.e. what the flow policy
+predicts, so generate_actions of the token policy is a drop-in replacement. Reps encode the 6 active dims; decode
+pads qx = qy = 0 (normalized -1 -> x01 0). An invalid stream decodes to x01 = 0.5 (valid = False).
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import chunks as C  # noqa: E402
+
+H, A = C.H, len(C.ACTIVE)
+NB = 1024
+
+
+def _x01(xn_active: np.ndarray) -> np.ndarray:
+    return ((C.from_active(np.asarray(xn_active, np.float64)) + 1.0) * 0.5).astype(np.float32)
+
+
+class TokenTable:
+    """Precomputed canvases for every training-loader sample, keyed by (demo_key, frame_idx)."""
+
+    def __init__(self, reps_dir: Path, rows: np.ndarray):
+        idx = np.load(reps_dir / "index.npz")
+        keys = [str(k) for k in idx["keys"]]
+        self.rows = torch.from_numpy(rows.astype(np.int64))
+        self.chunks = torch.from_numpy(((np.load(reps_dir / "raw.npz")["x"] + 1.0) * 0.5).astype(np.float32))
+        self.pos = {(keys[d], int(s)): i for i, (d, s) in enumerate(zip(idx["demo"], idx["start"]))}
+
+    def _sel(self, demo_keys, frame_idx) -> list[int]:
+        fi = frame_idx.tolist() if torch.is_tensor(frame_idx) else list(frame_idx)
+        try:
+            return [self.pos[(str(k), int(f))] for k, f in zip(demo_keys, fi)]
+        except KeyError as e:
+            raise KeyError(f"sample {e} has no precomputed tokens; rebuild runs/asat_reps") from None
+
+    def lookup(self, demo_keys, frame_idx) -> torch.Tensor:
+        return self.rows[self._sel(demo_keys, frame_idx)]
+
+    def lookup_chunk(self, demo_keys, frame_idx) -> torch.Tensor:
+        """The sample's 16 x 8 chunk in RoboPolicy's minmax space (to check alignment with the loader batch)."""
+        return self.chunks[self._sel(demo_keys, frame_idx)]
+
+
+class Codec:
+    variable = False
+
+    def __init__(self, name: str, reps_dir: Path):
+        self.name, self.reps_dir = name, Path(reps_dir)
+        self.z = np.load(self.reps_dir / f"{name}.npz")
+        self.vocab = int(self.z["vocab"])
+        self.EOS, self.PAD, self.BOS = self.vocab, self.vocab + 1, self.vocab + 2
+        ids = self.z["ids"]
+        if self.variable:
+            lens = self.z["lengths"]
+            self.seq_len = int(lens.max()) + 1
+            rows = np.full((len(ids), self.seq_len), self.PAD, np.int64)
+            for i, n in enumerate(lens):
+                rows[i, :n] = ids[i, :n]
+                rows[i, n] = self.EOS
+        else:
+            self.seq_len = int(ids.shape[1])
+            rows = ids.astype(np.int64)
+        self._rows = rows
+
+    def table(self) -> TokenTable:
+        return TokenTable(self.reps_dir, self._rows)
+
+    def info(self) -> dict:
+        return dict(rep=self.name, reps_dir=str(self.reps_dir), vocab=self.vocab, seq_len=self.seq_len,
+                    variable=self.variable)
+
+
+class BinCodec(Codec):
+    def decode(self, rows):
+        ids = np.clip(np.asarray(rows, np.int64), 0, NB - 1).reshape(len(rows), H, A)
+        return _x01(ids / (NB - 1) * 2.0 - 1.0), np.ones(len(rows), bool)
+
+
+class SplineCodec(Codec):
+    """BEAST / ASAT: 11 control points x 6 dims, 1024 bins each; chunk = B (16 x 11) @ control points."""
+
+    def decode(self, rows):
+        ids = np.clip(np.asarray(rows, np.int64), 0, NB - 1).reshape(len(rows), -1, A)
+        c = ids / (NB - 1) * 2.0 - 1.0
+        return _x01(np.einsum("hk,nka->nha", self.z["B"], c)), np.ones(len(rows), bool)
+
+
+class FastCodec(Codec):
+    """Official FAST processor (BSplineEncoder third_party/ref_code/fast). Lenient decode as in our ArmTrack wrapper:
+    a stream whose BPE decode does not give exactly 16 x 6 DCT symbols is truncated / zero-filled and flagged."""
+    variable = True
+
+    def __init__(self, name, reps_dir, fast_dir: str | None = None):
+        super().__init__(name, reps_dir)
+        fast_dir = fast_dir or os.environ.get("FAST_DIR")
+        if not fast_dir:
+            raise ValueError("FAST codec needs --fast-dir / FAST_DIR (BSplineEncoder third_party/ref_code/fast)")
+        sys.path.insert(0, fast_dir)
+        from processing_action_tokenizer import UniversalActionProcessor
+        self.proc = UniversalActionProcessor.from_pretrained(str(self.reps_dir / "fast_tokenizer"))
+        assert abs(float(self.proc.scale) - float(self.z["scale"])) < 1e-9
+
+    def decode(self, rows):
+        from scipy.fft import idct
+        out, valid = np.zeros((len(rows), H, A)), np.ones(len(rows), bool)
+        for i, r in enumerate(rows):
+            r = [int(t) for t in r if 0 <= int(t) < self.vocab]
+            ok = len(r) == len(rows[i])
+            try:
+                s = self.proc.bpe_tokenizer.decode(r)
+                coef = np.array([ord(ch) + self.proc.min_token for ch in s], np.float64)
+            except Exception:
+                coef, ok = np.zeros(0), False
+            if len(coef) != H * A:
+                ok = False
+                coef = np.concatenate([coef, np.zeros(max(0, H * A - len(coef)))])[:H * A]
+            out[i] = idct(coef.reshape(H, A) / self.proc.scale, axis=0, norm="ortho")
+            valid[i] = ok
+        x = _x01(out)
+        x[~valid] = 0.5
+        return x, valid
+
+
+class ACodec2Codec(Codec):
+    """Official ActionCodec2 decode. The package needs Python >= 3.12 (ActionCodec2 env), so decoding runs in a
+    persistent worker (asat/acodec2_worker.py) started with $AC2_PY; streams go over stdin / stdout as JSON lines."""
+    variable = True
+
+    def __init__(self, name, reps_dir, ac2_py: str | None = None):
+        super().__init__(name, reps_dir)
+        ac2_py = ac2_py or os.environ.get("AC2_PY")
+        if not ac2_py:
+            raise ValueError("ActionCodec2 codec needs AC2_PY (source BSplineEncoder third_party/scripts/env_ac2.sh)")
+        rep = json.loads((self.reps_dir / "report_acodec2.json").read_text())
+        self.mid, self.yaw_mid = np.array(rep["mid"]), float(rep["yaw_mid"])
+        idx = np.load(self.reps_dir / "index.npz")
+        self.lo, self.hi = idx["lo"].astype(np.float64), idx["hi"].astype(np.float64)
+        env = dict(os.environ, PYTHONPATH=os.environ.get("AC2_PYTHONPATH", os.environ.get("PYTHONPATH", "")))
+        self.proc = subprocess.Popen([ac2_py, str(HERE / "acodec2_worker.py"), str(self.reps_dir / "acodec2_tokenizer")],
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env=env)
+
+    def decode(self, rows):
+        self.proc.stdin.write(json.dumps([[int(t) for t in r] for r in rows]) + "\n")
+        res = json.loads(self.proc.stdout.readline())
+        b = np.array(res["x"], np.float64)                         # (B, 16, 7): pos - mid | rotvec | gripper
+        valid = np.array(res["valid"], bool)
+        y = b[..., 5] + self.yaw_mid
+        z = np.zeros_like(y)
+        a8 = np.concatenate([b[..., :3] + self.mid[:3], np.stack([z, z, np.sin(y / 2), np.cos(y / 2)], -1),
+                             b[..., 6:7]], -1)
+        x = ((a8 - self.lo) / (self.hi - self.lo + 1e-6)).astype(np.float32)
+        x[..., C.CONST] = 0.0
+        x[~valid] = 0.5
+        return x, valid
+
+
+class OatCodec(Codec):
+    """OAT tokenizer exported by asat/build_oat.py (oat_tokenizer.pt: EMA state dict + resolved config); modules from
+    BSplineEncoder third_party/ref_code/oat (needs einops). detokenize returns our [-1, 1] space (OAT normalizer)."""
+
+    def __init__(self, name, reps_dir, oat_dir: str | None = None, device: str = "cpu"):
+        super().__init__(name, reps_dir)
+        oat_dir = oat_dir or os.environ.get("OAT_DIR")
+        if not oat_dir:
+            raise ValueError("OAT codec needs OAT_DIR (BSplineEncoder third_party/ref_code/oat)")
+        sys.path.insert(0, oat_dir)
+        blob = torch.load(self.reps_dir / "oat_tokenizer.pt", map_location="cpu", weights_only=True)
+        self.model = _instantiate(blob["cfg"])
+        self.model.load_state_dict(blob["state_dict"])
+        self.model.eval().requires_grad_(False).to(device)
+        self.device = device
+
+    def to(self, device):
+        self.model.to(device); self.device = device
+        return self
+
+    def decode(self, rows):
+        t = torch.as_tensor(np.clip(np.asarray(rows, np.int64), 0, self.vocab - 1), device=self.device)
+        with torch.no_grad():
+            xn = self.model.detokenize(t).float().cpu().numpy()
+        return _x01(xn), np.ones(len(rows), bool)
+
+
+def _instantiate(cfg):
+    """Minimal hydra-style `_target_` instantiation (no hydra needed in the policy env)."""
+    import importlib
+    if isinstance(cfg, dict):
+        kw = {k: _instantiate(v) for k, v in cfg.items() if k != "_target_"}
+        if "_target_" in cfg:
+            mod, cls = cfg["_target_"].rsplit(".", 1)
+            return getattr(importlib.import_module(mod), cls)(**kw)
+        return kw
+    if isinstance(cfg, list):
+        return [_instantiate(v) for v in cfg]
+    return cfg
+
+
+REPS = {"bin": BinCodec, "beast": SplineCodec, "asat": SplineCodec, "fast": FastCodec, "acodec2": ACodec2Codec,
+        "oat": OatCodec}
+
+
+def load(rep: str, reps_dir: str | Path) -> Codec:
+    return REPS[rep](rep, Path(reps_dir))

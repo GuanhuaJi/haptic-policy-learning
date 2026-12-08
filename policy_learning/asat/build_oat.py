@@ -1,5 +1,6 @@
 """Encode every frame's chunk with the trained OAT tokenizer (final checkpoint latest.ckpt, EMA weights; no selection
-on validation) -> runs/asat_reps/<group>/oat.npz (ids (N, 32), vocab 1000) + report_oat.json.
+on validation) -> runs/asat_reps/<group>/oat.npz (ids (N, 32), vocab 1000) + report_oat.json, and export the EMA
+tokenizer as oat_tokenizer.pt (plain state dict + resolved config) for the policy env (asat/token_codecs.py OatCodec).
     source $BSPLINE_REPO/third_party/scripts/env_tok.sh
     CUDA_VISIBLE_DEVICES=0 PYTHONPATH=asat/oat "$TOK_PY" asat/build_oat.py
 """
@@ -43,6 +44,10 @@ def main(group: str = C.GROUP) -> None:
     phys = C.denormalize(C.from_active(dec.astype(np.float64)), lo, hi)
     gs = int(dill.loads(payload["pickles"]["global_step"]))
     np.savez(out / "oat.npz", ids=ids, vocab=1000, active=np.array(C.ACTIVE))
+    from omegaconf import OmegaConf                                 # export for the policy env (asat/token_codecs.OatCodec)
+    sd = {k: v.detach().float().cpu() for k, v in payload["state_dicts"]["ema_model"].items()}
+    torch.save({"state_dict": sd, "cfg": OmegaConf.to_container(payload["cfg"].tokenizer, resolve=True),
+                "global_step": gs}, out / "oat_tokenizer.pt")
     rep = dict(ckpt=str(ckpt), global_step=gs, tokens=int(ids.shape[1]), vocab=1000,
                recon=C.errors(phys, raw), recon_val=C.errors(phys[val], raw[val]))
     (out / "report_oat.json").write_text(json.dumps(rep, indent=1))
