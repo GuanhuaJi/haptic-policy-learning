@@ -8,14 +8,15 @@ The robot client (`robot_control/deploy/policy_client.py`) is unchanged; only th
 
 Everything the baselines need is in this branch: code (`policy_learning/asat/`), representation files
 (`asat/artifacts/haptic_with_shade/`), the official FAST processor (`asat/vendor/fast`) and ActionCodec2 source
-(`asat/vendor/actioncodec2`), the OAT decoder (TorchScript, needs only torch). Checkpoints are release assets.
+(`asat/vendor/actioncodec2`), the OAT decoder (TorchScript, needs only torch). Checkpoints: Hugging Face
+`DiscreteRTC/dRTC`, folder `fanuc/checkpoints/haptic_with_shade/` (public; GitHub draft release as a backup, `--gh`).
 
 ## One-time setup on the robot PC
 
     git fetch origin && git switch ASAT
     cd policy_learning
     bash asat/setup_deploy.sh            # builds asat/.venv-ac2 (ActionCodec2, Python 3.12 via uv) + checks the env
-    bash asat/fetch_checkpoints.sh       # all reps -> asat/checkpoints/haptic_with_shade/ (gh auth login once)
+    bash asat/fetch_checkpoints.sh       # all reps from HF DiscreteRTC/dRTC fanuc/ -> asat/checkpoints/haptic_with_shade/
 
 `setup_deploy.sh` checks RoboPolicy's env with `python` on PATH (activate the `robopolicy` env, or set ROBO_PY).
 
@@ -61,5 +62,5 @@ flow models, D = 3 for AR; the client prints `[rtc] ...` when an inference took 
   (gripper 0.5 = keep) and logs `[asat-runtime] WARNING`.
 - `bash asat/serve.sh` + `python asat/deploy_selftest.py asat/checkpoints/haptic_with_shade/*_ckpt_final.pt` checks
   every checkpoint offline (synthetic observations, latency).
-- Maintainers (training machine): `asat/release_checkpoints.py` writes the release assets; upload with
-  `gh release create asat-haptic_with_shade-seed0 runs/asat_release/haptic_with_shade/* --target ASAT`.
+- Maintainers (training machine): `asat/release_checkpoints.py` writes the checkpoint files (runs/asat_release/),
+  uploaded to HF `DiscreteRTC/dRTC` under `fanuc/checkpoints/haptic_with_shade/` (and the draft GitHub release).

@@ -48,7 +48,7 @@ RTC 在离线测试里的效果（切换点位置跳变，naive → RTC）：asa
 
 ## 4. 一次性准备
 
-前提：conda 环境 `robopolicy`（他们的 policy 环境：torch、transformers、scipy、h5py、opencv）和 `fanuc-realsense`（机器人客户端环境），uv（`curl -LsSf https://astral.sh/uv/install.sh | sh`），C++ 编译器（g++），GitHub CLI `gh`。
+前提：conda 环境 `robopolicy`（他们的 policy 环境：torch、transformers、scipy、h5py、opencv、huggingface_hub）和 `fanuc-realsense`（机器人客户端环境），uv（`curl -LsSf https://astral.sh/uv/install.sh | sh`），C++ 编译器（g++），能访问 huggingface.co。
 
 ```bash
 cd <haptic-policy-learning 的 clone>
@@ -56,14 +56,14 @@ git fetch origin && git switch ASAT && git pull
 cd policy_learning
 conda activate robopolicy
 bash asat/setup_deploy.sh        # 建 asat/.venv-ac2（ActionCodec2 官方源码，Python 3.12，编译原生扩展）并检查 robopolicy 环境
-gh auth login                    # Release 目前是草稿：账号必须对仓库有写权限
-bash asat/fetch_checkpoints.sh   # 下载 8 个模型 -> asat/checkpoints/haptic_with_shade/，自动校验 sha256
+bash asat/fetch_checkpoints.sh   # 从 HF 公开仓库下载 8 个模型 -> asat/checkpoints/haptic_with_shade/，自动校验 sha256（不需要登录）
 ```
 
 `setup_deploy.sh` 结尾应打印 `[setup] ActionCodec2 env ok` 和 `[setup] RoboPolicy env ok: ... cuda True`。
 只部署不含 ActionCodec2 的模型时可用 `bash asat/setup_deploy.sh --no-acodec2`。
 
-下载不了（账号无权限）时的替代：从训练机 tams02 拷贝 `/scratch/wangpc/BSplineEncoder/third_party/ref_code/haptic-policy-learning/policy_learning/runs/asat_release/haptic_with_shade/*` 到 `policy_learning/asat/checkpoints/haptic_with_shade/`。
+checkpoint 的存放位置：Hugging Face 公开数据集仓库 `DiscreteRTC/dRTC` 的 `fanuc/checkpoints/haptic_with_shade/`（说明见 `fanuc/README.md`）。
+只下某几个：`bash asat/fetch_checkpoints.sh fm_raw asat_fm`。备用来源：GitHub 草稿 Release（`bash asat/fetch_checkpoints.sh --gh`，需要 `gh auth login` 且账号对仓库有写权限），或从训练机 tams02 拷贝 `/scratch/wangpc/BSplineEncoder/third_party/ref_code/haptic-policy-learning/policy_learning/runs/asat_release/haptic_with_shade/*` 到 `policy_learning/asat/checkpoints/haptic_with_shade/`。
 
 每个模型下载后是三个文件：`<rep>_seed0_ckpt_final.pt`（权重 + 运行配置 + 归一化统计）、`<rep>_seed0.json`（客户端的 `CONFIG`）、`<rep>_seed0_info.json`（表示类型）。
 
@@ -146,7 +146,7 @@ PYTHONPATH=src python asat/deploy_selftest.py asat/checkpoints/haptic_with_shade
 | 客户端 `[rtc] inference took N steps > --rtc-delay-steps D` | 推理比预期慢，切换点落在衔接段之外；把 D 调大到 N |
 | 回复里 `rtc.reason = unknown chunk_id` | 服务器重启过或对应 chunk 已被覆盖；新 episode 第一次请求不带 rtc，属正常 |
 | `ActionCodec2 needs its Python 3.12 env` | 没跑 `setup_deploy.sh`（或失败），重跑；需要 uv 和 g++ |
-| `no checkpoint for <rep>` | 没下载 checkpoint：`bash asat/fetch_checkpoints.sh <rep>` |
+| `no checkpoint for <rep>` | 没下载 checkpoint：`bash asat/fetch_checkpoints.sh <rep>`（HF 访问不了时用 `--gh` 或从 tams02 拷贝） |
 | `No policy server on 127.0.0.1:9555` | 终端 1 的服务器没起来 / 端口不对 / 隧道没开 |
 | 端口被占用 | 换端口（服务器和客户端的 `POLICY_PORT` 一致） |
 | 相机超时、力超限、REJECTED | 他们原有的安全机制，见 `robot_control/DEPLOYMENT.md` |
@@ -157,7 +157,7 @@ PYTHONPATH=src python asat/deploy_selftest.py asat/checkpoints/haptic_with_shade
 - **原版部署的确切执行参数未知**：仓库没记录他们这个条件当初用的 `--exec-steps / --control-hz / --pipeline`；我们按他们同类 10 Hz chunk-16 模型的惯例用 `--control-hz 10 --exec-steps 8`。若用户拿到原始命令，以原始为准。
 - AR 模型推理 0.1–0.25 s（KV cache 已开，序列短，主要是每 token 的 GPU 调度开销），同步执行时每个 chunk 之间机器人会停顿这么久。
 - RTC 对 ASAT 精确的前提是切换步是偶数（落在节点上）；奇数时是最小二乘近似（离线误差 0.04 mm 量级，可忽略）。
-- checkpoint 的 GitHub Release（`asat-haptic_with_shade-seed0`）目前是**草稿**，只有对仓库有写权限的账号能下载；是否公开由用户决定。
+- checkpoint 公开放在 HF `DiscreteRTC/dRTC/fanuc/`；GitHub Release `asat-haptic_with_shade-seed0` 是同一批文件的**草稿**备份（只有仓库写权限账号可见）。
 
 ## 11. 文件地图（`policy_learning/asat/`）
 
